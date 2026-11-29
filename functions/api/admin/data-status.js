@@ -98,7 +98,13 @@ async function github(env, path, options = {}) {
     ...options,
     headers: { ...headers(env), ...(options.headers || {}) },
   });
-  if (!response.ok) throw new Error("GitHub API returned " + response.status + " for " + path);
+  if (!response.ok) {
+    if (response.status === 401)
+      throw new Error("GitHub token is invalid or expired. Update the Cloudflare Pages GITHUB_TOKEN secret with a repository token that has Actions: write and Contents: write.");
+    if (response.status === 403)
+      throw new Error("GitHub denied this action. Check token permissions: Actions: write and Contents: write, plus repository access.");
+    throw new Error("GitHub API returned " + response.status + " for " + path);
+  }
   // GitHub workflow_dispatch returns HTTP 204 with an intentionally empty body.
   if (response.status === 204) return null;
   const text = await response.text();
@@ -310,23 +316,39 @@ function getInfo(def, data) {
       source: "ESPNcricinfo / official profile",
       sourceUrl: data.careerSource,
     };
-  if (def.id === "recent-innings")
+  if (def.id === "recent-innings") {
+    const recentRows = Array.isArray(data.recentInnings) ? data.recentInnings : [];
+    const matchRows = Array.isArray(data.playerMatches) ? data.playerMatches : [];
+    // The scorecard workflow can refresh the match history even while the
+    // separate Cricsheet recent-innings archive is temporarily unavailable.
+    // Show the newest verified match-history timestamp, but keep archive
+    // failures visible so a fresh timestamp never masks a partial source.
     return {
-      updatedAt: data.recentUpdated,
+      updatedAt: latestTimestamp(data.recentUpdated, data.playerMatchesUpdatedAt),
       attemptAt: data.recentCheckedAt || data.lastChecked,
       attemptStatus: data.recentAttemptStatus || null,
       errors: compactErrors(data.recentAttemptError),
-      count: Array.isArray(data.recentInnings) ? data.recentInnings.length : 0,
-      summary: (data.recentInnings || []).slice(0, 5).map((x) => ({
-        date: x.date,
-        opposition: x.opposition,
-        format: x.format,
-        runs: x.runs,
-        balls: x.balls,
-        result: x.result,
-      })),
-      source: data.recentSource || "Cricsheet / saved match-level records",
+      count: Math.max(recentRows.length, matchRows.length),
+      summary: {
+        recentInnings: recentRows.slice(0, 5).map((x) => ({
+          date: x.date,
+          opposition: x.opposition,
+          format: x.format,
+          runs: x.runs,
+          balls: x.balls,
+        })),
+        matchHistoryCount: matchRows.length,
+        latestMatchHistory: matchRows[0] ? {
+          date: matchRows[0].date,
+          opposition: matchRows[0].opposition,
+          format: matchRows[0].format,
+          runs: matchRows[0].runs,
+          score: matchRows[0].score,
+        } : null,
+      },
+      source: data.playerMatchesSource || data.recentSource || "Cricsheet / saved match-level records",
     };
+  }
   if (def.id === "icc") {
     const section = data.iccRankings || {};
     return {
