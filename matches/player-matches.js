@@ -155,9 +155,18 @@
       for (const r of Array.isArray(entry?.innings) ? entry.innings : [])
         all.push({ ...r, format: fmt });
     }
-    // Match history is sourced from ESPNcricinfo Statsguru rows only.
-    // Do not merge delivery-derived recentInnings data: it duplicates matches
-    // and can omit scorecard details.
+    // Add verified delivery-derived recent T20I rows when Statsguru does not
+    // contain that exact appearance. Keep detailed Statsguru rows authoritative.
+    for (const row of Array.isArray(data.recentInnings) ? data.recentInnings : []) {
+      if (!row || !row.date || !row.opposition) continue;
+      const duplicate = all.some((saved) =>
+        saved &&
+        String(saved.date || "") === String(row.date) &&
+        normalizeText(saved.opposition) === normalizeText(row.opposition) &&
+        ["T20I", "T20"].includes(String(saved.format || "").toUpperCase())
+      );
+      if (!duplicate) all.push({ ...row, format: row.format || "T20I" });
+    }
 
     // Rows that have no format label: borrow it from an explicitly labelled row of the
     // same match (same opposition, +/-1 day) so they are not shown a second time as "T20I".
