@@ -12,8 +12,10 @@ import html
 import io
 import json
 import re
+import urllib.error
 import urllib.request
 import zipfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -33,10 +35,32 @@ HEADERS = {
 }
 
 
-def fetch(url, timeout=45):
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return response.read()
+def fetch(url, timeout=60, retries=5):
+    """Fetch public sources with bounded Retry-After-aware retries."""
+    last_error = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code != 429 and not 500 <= exc.code <= 599:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            last_error = exc
+            retry_after = None
+        if attempt >= retries - 1:
+            raise last_error
+        try:
+            server_delay = float(retry_after) if retry_after else 0
+        except (TypeError, ValueError):
+            server_delay = 0
+        delay = max(server_delay, min(5 * (attempt + 1), 30))
+        print(f"Temporary source error for {url}; retrying in {delay}s: {last_error}")
+        time.sleep(delay)
+    raise last_error
 
 
 def fetch_text(url):
