@@ -123,32 +123,38 @@ class TableParser(HTMLParser):
             self.row = None
 
 
-def fetch(url, retries=4):
-    """Fetch Statsguru with bounded backoff for temporary network/server errors.
+def fetch(url, retries=6):
+    """Fetch Statsguru with Retry-After-aware backoff for 429/5xx responses.
 
-    HTTP 400 and other non-retryable client errors fail immediately. A failed
-    retry never changes saved snapshots; callers decide whether a format is
-    optional or required.
+    ESPN rate limits can last longer than a short exponential retry window.
+    Honor Retry-After when supplied, otherwise use bounded increasing delays.
+    A failed retry never replaces a saved verified snapshot.
     """
     last_error = None
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=45) as response:
+            with urllib.request.urlopen(req, timeout=60) as response:
                 return response.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as exc:
             last_error = exc
             retryable = exc.code == 429 or 500 <= exc.code <= 599
             if not retryable or attempt >= retries - 1:
                 raise
+            retry_after = exc.headers.get("Retry-After")
         except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
             last_error = exc
+            retry_after = None
             if attempt >= retries - 1:
                 raise
-        delay = min(2 ** (attempt + 1), 12)
+        try:
+            server_delay = float(retry_after) if retry_after else 0
+        except (TypeError, ValueError):
+            server_delay = 0
+        delay = max(server_delay, min(8 * (attempt + 1), 45))
         print(
             "Temporary Statsguru fetch error; retrying in "
-            + str(delay)
+            + str(round(delay, 1))
             + "s (attempt "
             + str(attempt + 2)
             + "/"
