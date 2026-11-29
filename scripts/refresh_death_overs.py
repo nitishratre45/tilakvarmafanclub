@@ -52,10 +52,15 @@ ARCHIVES = {
 
 
 def download(url):
-    """Download an archive and return its bytes."""
+    """Download and validate a Cricsheet ZIP archive."""
     req = urllib.request.Request(url, headers={"User-Agent": "TilakVarmaFC/1.1"})
-    with urllib.request.urlopen(req, timeout=120) as response:
-        return response.read()
+    with urllib.request.urlopen(req, timeout=150) as response:
+        payload = response.read()
+    # Cricsheet/CDN errors can occasionally return an HTML page with HTTP 200.
+    # Reject it here so the caller can try the configured official fallback ZIP.
+    if not zipfile.is_zipfile(io.BytesIO(payload)):
+        raise RuntimeError("Response is not a valid ZIP archive")
+    return payload
 
 
 def discover_hyderabad_archive():
