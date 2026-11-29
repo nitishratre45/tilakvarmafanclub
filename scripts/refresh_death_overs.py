@@ -101,8 +101,14 @@ def target(v):
 def classify(info):
     """Map Cricsheet match metadata to the archive format keys."""
     match_type = str(info.get("match_type", "")).strip().lower()
+    team_type = str(info.get("team_type", "")).strip().lower()
     if match_type in {"t20", "t20i", "it20", "international t20"}:
-        return "t20i" if match_type in {"t20i", "it20", "international t20"} else "t20"
+        # Cricsheet labels some international fixtures as match_type="T20".
+        # team_type is the authoritative discriminator for those matches;
+        # leaving them as domestic T20 makes the T20I dataset appear empty/stale.
+        if match_type in {"t20i", "it20", "international t20"} or team_type == "international":
+            return "t20i"
+        return "t20"
     if match_type in {"odi", "one day"}:
         return "odi"
     if match_type in {"test", "tests"}:
