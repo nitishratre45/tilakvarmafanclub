@@ -351,6 +351,19 @@ def main():
                     attempt_errors.append(f"{source_url}: {source_error}")
 
             old_format = previous_formats.get(key, {})
+            # The previous classifier put international T20 fixtures into the
+            # generic T20 bucket. Once the corrected classifier finds no
+            # non-international appearances, clear that stale mislabelled copy.
+            if (
+                key == "t20"
+                and candidate is not None
+                and not candidate.get("innings")
+                and candidate.get("readErrors", 0) == 0
+            ):
+                formats[key] = candidate
+                fresh_formats.add(key)
+                print("No non-international Tilak T20 innings found; cleared stale misclassified T20I rows.")
+                continue
             if (
                 candidate is None
                 or (not candidate.get("innings") and key != "test")
