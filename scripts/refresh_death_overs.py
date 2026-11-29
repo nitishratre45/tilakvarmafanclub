@@ -106,7 +106,10 @@ def classify(info):
         # Cricsheet labels some international fixtures as match_type="T20".
         # team_type is the authoritative discriminator for those matches;
         # leaving them as domestic T20 makes the T20I dataset appear empty/stale.
-        if match_type in {"t20i", "it20", "international t20"} or team_type == "international":
+        if (
+            match_type in {"t20i", "it20", "international t20"}
+            or team_type == "international"
+        ):
             return "t20i"
         return "t20"
     if match_type in {"odi", "one day"}:
