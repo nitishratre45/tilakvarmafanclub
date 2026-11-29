@@ -365,7 +365,9 @@ def main():
             ):
                 formats[key] = candidate
                 fresh_formats.add(key)
-                print("No non-international Tilak T20 innings found; cleared stale misclassified T20I rows.")
+                print(
+                    "No non-international Tilak T20 innings found; cleared stale misclassified T20I rows."
+                )
                 continue
             if (
                 candidate is None
