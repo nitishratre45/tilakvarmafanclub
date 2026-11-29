@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build format-aware Tilak Varma over-by-over data from Cricsheet archives."""
-import io, json, re, urllib.request, zipfile
+import io, json, re, time, urllib.error, urllib.request, zipfile
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -51,16 +51,42 @@ ARCHIVES = {
 }
 
 
-def download(url):
-    """Download and validate a Cricsheet ZIP archive."""
-    req = urllib.request.Request(url, headers={"User-Agent": "TilakVarmaFC/1.1"})
-    with urllib.request.urlopen(req, timeout=150) as response:
-        payload = response.read()
-    # Cricsheet/CDN errors can occasionally return an HTML page with HTTP 200.
-    # Reject it here so the caller can try the configured official fallback ZIP.
-    if not zipfile.is_zipfile(io.BytesIO(payload)):
-        raise RuntimeError("Response is not a valid ZIP archive")
-    return payload
+def download(url, retries=5):
+    """Download a validated Cricsheet ZIP with bounded retry/backoff."""
+    last_error = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; TilakVarmaFC/1.2; public-data-refresh)",
+                    "Accept": "application/zip,application/octet-stream,*/*",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=180) as response:
+                payload = response.read()
+            # CDN/challenge pages can return HTTP 200 with HTML instead of ZIP.
+            if not zipfile.is_zipfile(io.BytesIO(payload)):
+                raise RuntimeError("Response is not a valid ZIP archive")
+            return payload
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code != 429 and not 500 <= exc.code <= 599:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+        except (urllib.error.URLError, TimeoutError, ConnectionError, RuntimeError) as exc:
+            last_error = exc
+            retry_after = None
+        if attempt >= retries - 1:
+            raise last_error
+        try:
+            server_delay = float(retry_after) if retry_after else 0
+        except (TypeError, ValueError):
+            server_delay = 0
+        delay = max(server_delay, min(8 * (attempt + 1), 40))
+        print(f"Cricsheet archive retry in {delay}s: {url}: {last_error}")
+        time.sleep(delay)
+    raise last_error
 
 
 def discover_hyderabad_archive():
