@@ -23,7 +23,10 @@ ICC_URL = "https://www.icc-cricket.com/rankings/70761/tilak-varma"
 BCCI_URL = "https://www.bcci.tv/international/men/players/tilak-varma/993"
 ICC_PHOTO_URL = "https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/70761.png"
 MI_URL = "https://www.mumbaiindians.com/players/70761------------profile"
-CRICSHEET_URL = "https://cricsheet.org/downloads/t20s_male_json.zip"
+CRICSHEET_URLS = (
+    "https://cricsheet.org/downloads/t20s_male_json.zip",
+    "https://cricsheet.org/downloads/all_male_json.zip",
+)
 PLAYER = "Tilak Varma"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; TilakVarmaFanClub/1.0; public-data-refresh)"
@@ -114,9 +117,25 @@ def official_profile_image():
 
 
 def cricsheet_recent():
-    req = urllib.request.Request(CRICSHEET_URL, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=90) as response:
-        archive = zipfile.ZipFile(io.BytesIO(response.read()))
+    archive = None
+    failures = []
+    for url in CRICSHEET_URLS:
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=120) as response:
+                payload = response.read()
+            # Some CDN/proxy failures return an HTML error page with HTTP 200.
+            # Validate the archive before handing it to zipfile or publishing data.
+            if not zipfile.is_zipfile(io.BytesIO(payload)):
+                raise RuntimeError("response is not a valid ZIP archive")
+            archive = zipfile.ZipFile(io.BytesIO(payload))
+            print(f"Cricsheet archive loaded: {url} ({len(archive.namelist())} entries)")
+            break
+        except Exception as exc:
+            failures.append(f"{url}: {exc}")
+            print(f"Cricsheet archive unavailable: {url}: {exc}")
+    if archive is None:
+        raise RuntimeError("; ".join(failures) or "No usable Cricsheet archive")
     rows = []
     for name in archive.namelist():
         if not name.lower().endswith(".json"):
