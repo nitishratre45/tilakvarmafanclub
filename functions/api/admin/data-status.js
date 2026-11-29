@@ -100,9 +100,13 @@ async function github(env, path, options = {}) {
   });
   if (!response.ok) {
     if (response.status === 401)
-      throw new Error("GitHub token is invalid or expired. Update the Cloudflare Pages GITHUB_TOKEN secret with a repository token that has Actions: write and Contents: write.");
+      throw new Error(
+        "GitHub token is invalid or expired. Update the Cloudflare Pages GITHUB_TOKEN secret with a repository token that has Actions: write and Contents: write.",
+      );
     if (response.status === 403)
-      throw new Error("GitHub denied this action. Check token permissions: Actions: write and Contents: write, plus repository access.");
+      throw new Error(
+        "GitHub denied this action. Check token permissions: Actions: write and Contents: write, plus repository access.",
+      );
     throw new Error("GitHub API returned " + response.status + " for " + path);
   }
   // GitHub workflow_dispatch returns HTTP 204 with an intentionally empty body.
@@ -338,15 +342,18 @@ function getInfo(def, data) {
           balls: x.balls,
         })),
         matchHistoryCount: matchRows.length,
-        latestMatchHistory: matchRows[0] ? {
-          date: matchRows[0].date,
-          opposition: matchRows[0].opposition,
-          format: matchRows[0].format,
-          runs: matchRows[0].runs,
-          score: matchRows[0].score,
-        } : null,
+        latestMatchHistory: matchRows[0]
+          ? {
+              date: matchRows[0].date,
+              opposition: matchRows[0].opposition,
+              format: matchRows[0].format,
+              runs: matchRows[0].runs,
+              score: matchRows[0].score,
+            }
+          : null,
       },
-      source: data.playerMatchesSource || data.recentSource || "Cricsheet / saved match-level records",
+      source:
+        data.playerMatchesSource || data.recentSource || "Cricsheet / saved match-level records",
     };
   }
   if (def.id === "icc") {
