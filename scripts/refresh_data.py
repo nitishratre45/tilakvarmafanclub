@@ -247,6 +247,8 @@ def main():
     recent_data_updated = False
     if rows:
         existing = data.get("recentInnings", [])
+        if not isinstance(existing, list):
+            existing = []
 
         def sortable_date(row):
             value = str(row.get("date", ""))
@@ -257,24 +259,45 @@ def main():
                     pass
             return datetime.min.date()
 
-        # Archive feeds can lag the latest scorecard. Preserve verified newer manual rows.
-        newest_existing = max(
-            (sortable_date(row) for row in existing), default=datetime.min.date()
-        )
-        newest_incoming = max(
-            (sortable_date(row) for row in rows), default=datetime.min.date()
-        )
-        if newest_incoming > newest_existing:
-            data["recentInnings"] = rows
-            data["recentSource"] = rows[0].get("source", ICC_URL)
+        def match_key(row):
+            return (
+                str(row.get("date", "")).strip(),
+                re.sub(r"[^a-z0-9]", "", str(row.get("opposition", "")).casefold()),
+                str(row.get("format", "T20I")).strip().upper(),
+            )
+
+        # Merge by match identity instead of replacing the entire snapshot only
+        # when the archive's newest date is newer. Cricsheet can add older missed
+        # innings while a manually verified recent scorecard is already present.
+        merged = {}
+        for row in existing:
+            if isinstance(row, dict) and row.get("date") and row.get("opposition"):
+                merged[match_key(row)] = row
+        added = 0
+        for row in rows:
+            key = match_key(row)
+            if key not in merged:
+                merged[key] = row
+                added += 1
+            elif sortable_date(row) > sortable_date(merged[key]):
+                merged[key] = row
+
+        combined = sorted(
+            merged.values(),
+            key=lambda row: (sortable_date(row), str(row.get("opposition", ""))),
+            reverse=True,
+        )[:12]
+        if combined != existing:
+            data["recentInnings"] = combined
+            data["recentSource"] = "Cricsheet + retained verified match rows"
             data["recentUpdated"] = datetime.now(timezone.utc).strftime(
                 "%Y-%m-%d %H:%M UTC"
             )
             recent_data_updated = True
-        else:
-            print(
-                "Incoming archive is older than current recent scorecards; preserving current rows."
-            )
+        print(
+            f"Recent innings merge: {added} new match row(s); "
+            f"{len(combined)} verified rows retained."
+        )
     else:
         print("No new recent-form rows found; preserving existing recentInnings.")
     checked_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
