@@ -74,7 +74,12 @@ def download(url, retries=5):
             if exc.code != 429 and not 500 <= exc.code <= 599:
                 raise
             retry_after = exc.headers.get("Retry-After")
-        except (urllib.error.URLError, TimeoutError, ConnectionError, RuntimeError) as exc:
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionError,
+            RuntimeError,
+        ) as exc:
             last_error = exc
             retry_after = None
         if attempt >= retries - 1:
