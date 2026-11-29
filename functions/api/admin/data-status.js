@@ -100,8 +100,6 @@ async function github(env, path, options = {}) {
   });
   if (!response.ok) throw new Error("GitHub API returned " + response.status + " for " + path);
   // GitHub workflow_dispatch returns HTTP 204 with an intentionally empty body.
-  // Calling response.json() on that valid response throws "Unexpected end of JSON input",
-  // even though the workflow was successfully queued.
   if (response.status === 204) return null;
   const text = await response.text();
   if (!text.trim()) return null;
@@ -115,6 +113,42 @@ async function github(env, path, options = {}) {
         response.status +
         "). Please retry; no saved dataset was changed by this status check.",
     );
+  }
+}
+
+// Workflow history for this repository is public read-only data. If the
+// Cloudflare secret is expired/mis-scoped (401/403), retry anonymously rather
+// than hiding every run behind "no runs found". Cache each workflow response
+// briefly so opening Admin does not spend the public GitHub rate limit.
+async function workflowRuns(env, workflow) {
+  const path = "/actions/workflows/" + encodeURIComponent(workflow) + "/runs?per_page=8";
+  const url = API + "/repos/" + repoName(env) + path;
+  const baseHeaders = {
+    accept: "application/vnd.github+json",
+    "x-github-api-version": "2022-11-28",
+    "user-agent": "TilakVarmaFanClub-Admin",
+  };
+  const request = async (authenticated) => {
+    const response = await fetch(url, {
+      headers: authenticated && env.GITHUB_TOKEN
+        ? { ...baseHeaders, authorization: "Bearer " + env.GITHUB_TOKEN }
+        : baseHeaders,
+      cf: { cacheTtl: 90, cacheEverything: true },
+    });
+    if (!response.ok) {
+      const error = new Error("GitHub workflow history unavailable (HTTP " + response.status + ").");
+      error.status = response.status;
+      throw error;
+    }
+    return response.json();
+  };
+  try {
+    return await request(true);
+  } catch (error) {
+    if (![401, 403].includes(error.status)) throw error;
+    // Public repository run history can be read without a PAT. Do not use this
+    // fallback for dispatch/write requests; those still require Actions: write.
+    return request(false);
   }
 }
 async function readData(env, path) {
@@ -389,7 +423,7 @@ export async function onRequest({ request, env }) {
     const workflows = await Promise.all(
       [...new Set(DATASETS.map((d) => d.workflow))].map(async (file) => {
         try {
-          const payload = await github(env, "/actions/workflows/" + file + "/runs?per_page=8");
+          const payload = await workflowRuns(env, file);
           return [
             file,
             (payload.workflow_runs || []).map((run) => ({
