@@ -159,11 +159,12 @@
     // contain that exact appearance. Keep detailed Statsguru rows authoritative.
     for (const row of Array.isArray(data.recentInnings) ? data.recentInnings : []) {
       if (!row || !row.date || !row.opposition) continue;
-      const duplicate = all.some((saved) =>
-        saved &&
-        String(saved.date || "") === String(row.date) &&
-        normalizeText(saved.opposition) === normalizeText(row.opposition) &&
-        ["T20I", "T20"].includes(String(saved.format || "").toUpperCase())
+      const duplicate = all.some(
+        (saved) =>
+          saved &&
+          String(saved.date || "") === String(row.date) &&
+          normalizeText(saved.opposition) === normalizeText(row.opposition) &&
+          ["T20I", "T20"].includes(String(saved.format || "").toUpperCase()),
       );
       if (!duplicate) all.push({ ...row, format: row.format || "T20I" });
     }
