@@ -129,7 +129,9 @@ def cricsheet_recent():
             if not zipfile.is_zipfile(io.BytesIO(payload)):
                 raise RuntimeError("response is not a valid ZIP archive")
             archive = zipfile.ZipFile(io.BytesIO(payload))
-            print(f"Cricsheet archive loaded: {url} ({len(archive.namelist())} entries)")
+            print(
+                f"Cricsheet archive loaded: {url} ({len(archive.namelist())} entries)"
+            )
             break
         except Exception as exc:
             failures.append(f"{url}: {exc}")
