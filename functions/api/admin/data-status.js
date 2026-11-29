@@ -130,13 +130,16 @@ async function workflowRuns(env, workflow) {
   };
   const request = async (authenticated) => {
     const response = await fetch(url, {
-      headers: authenticated && env.GITHUB_TOKEN
-        ? { ...baseHeaders, authorization: "Bearer " + env.GITHUB_TOKEN }
-        : baseHeaders,
+      headers:
+        authenticated && env.GITHUB_TOKEN
+          ? { ...baseHeaders, authorization: "Bearer " + env.GITHUB_TOKEN }
+          : baseHeaders,
       cf: { cacheTtl: 90, cacheEverything: true },
     });
     if (!response.ok) {
-      const error = new Error("GitHub workflow history unavailable (HTTP " + response.status + ").");
+      const error = new Error(
+        "GitHub workflow history unavailable (HTTP " + response.status + ").",
+      );
       error.status = response.status;
       throw error;
     }
