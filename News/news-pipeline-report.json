@@ -1,33 +1,28 @@
 {
   "manager": "Tilak News Pipeline Manager",
-  "generatedAt": "2026-12-01T19:41:00.194530+00:00",
-  "status": "warning",
+  "generatedAt": "2026-12-03T00:48:31.128794+00:00",
+  "status": "healthy",
   "jsonFilesScanned": 781,
   "validJsonFiles": 781,
   "invalidJsonFiles": [],
-  "totalJsonBytes": 154649465,
+  "totalJsonBytes": 154649078,
   "raw": {
     "candidateRecords": 36,
     "articleUrls": 200,
-    "articlePagesFetched": 199,
-    "articleFetchErrors": 1,
+    "articlePagesFetched": 200,
+    "articleFetchErrors": 0,
     "records": 36
   },
   "news": {
     "records": 46,
     "declaredCount": 46,
     "countConsistent": true,
-    "findings": [
-      {
-        "severity": "warning",
-        "issue": "1 BCCI article page(s) failed to fetch"
-      }
-    ],
+    "findings": [],
     "errors": 0,
-    "warnings": 1
+    "warnings": 0
   },
   "contentVerification": {
-    "checkedAt": "2026-12-01T19:40:59.062972+00:00",
+    "checkedAt": "2026-12-03T00:48:29.358137+00:00",
     "liveUrlsMatched": 36,
     "unverifiedRecordsExcluded": 0,
     "nonMatchingArticlesSkipped": 164,
@@ -144,7 +139,7 @@
     },
     {
       "path": "data/automation-repo-monitor.json",
-      "bytes": 218879,
+      "bytes": 218651,
       "valid": true
     },
     {
@@ -199,17 +194,17 @@
     },
     {
       "path": "News/newsjson.json",
-      "bytes": 438762,
+      "bytes": 438640,
       "valid": true
     },
     {
       "path": "News/news-pipeline-report.json",
-      "bytes": 111553,
+      "bytes": 111663,
       "valid": true
     },
     {
       "path": "News/raw-news-pages.json",
-      "bytes": 270326,
+      "bytes": 270179,
       "valid": true
     },
     {
