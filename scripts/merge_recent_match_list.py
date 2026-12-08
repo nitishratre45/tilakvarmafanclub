@@ -29,9 +29,13 @@ def main():
     list_a = [{key: row.get(key) for key in FIELDS} for row in matches]
     if len({row.get("matchId") for row in list_a}) != len(list_a):
         raise ValueError("Rising Stars List A match IDs must be unique")
-    if any(not str(row.get("scorecardUrl") or "").startswith("https://") for row in list_a):
+    if any(
+        not str(row.get("scorecardUrl") or "").startswith("https://") for row in list_a
+    ):
         raise ValueError("Every Rising Stars match must have a verified scorecard URL")
-    international = [row for row in light.get("matches", []) if row.get("format") != "List A"]
+    international = [
+        row for row in light.get("matches", []) if row.get("format") != "List A"
+    ]
     light["matches"] = sorted(
         international + list_a,
         key=lambda row: (row.get("date", ""), row.get("matchId", "")),
@@ -44,8 +48,12 @@ def main():
     light["supplementalUpdatedAt"] = supplemental.get("updatedAt")
     light["supplementalSource"] = supplemental.get("source")
     light["listedMatchCount"] = len(light["matches"])
-    ARCHIVE.write_text(json.dumps(light, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Merged {len(list_a)} Rising Stars List A matches into {light['listedMatchCount']} recent matches.")
+    ARCHIVE.write_text(
+        json.dumps(light, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(
+        f"Merged {len(list_a)} Rising Stars List A matches into {light['listedMatchCount']} recent matches."
+    )
 
 
 if __name__ == "__main__":
