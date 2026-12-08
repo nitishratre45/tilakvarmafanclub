@@ -1183,9 +1183,19 @@
     const domesticSummaryOnly =
       (selectedFormat === "FC" && !sg.formats?.FC?.summary) ||
       (selectedFormat === "List A" && !sg.formats?.["List A"]?.summary);
+    const listASummary = source.summary || {};
+    const listAInningsCount = source.innings.length;
     note.textContent =
       selectedFormat === "List A"
-        ? "SOURCE: Dedicated data/list-a.json dataset. Career profile summary: 52 matches, 50 innings and 2,142 runs; 50 batting innings are currently saved, so match-by-match coverage is still incomplete."
+        ? "SOURCE: Dedicated data/list-a.json dataset · " +
+          Number(listASummary.matches || 0).toLocaleString("en-IN") +
+          " matches · " +
+          Number(listASummary.innings || listAInningsCount).toLocaleString("en-IN") +
+          " innings · " +
+          Number(listASummary.runs || 0).toLocaleString("en-IN") +
+          " runs. " +
+          listAInningsCount +
+          " saved batting-innings rows; historical match-by-match coverage is still partial."
         : selectedFormat === "All"
           ? "LAST UPDATE: " + formatIndiaTimestamp(sg.updatedAt || "timestamp unavailable")
           : domesticSummaryOnly
