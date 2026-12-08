@@ -11,6 +11,19 @@
       if (row?.[key] != null && String(row[key]).trim()) return String(row[key]).trim();
     return "";
   };
+  // A finished match must never remain on the live scoreboard, even if an
+  // older snapshot briefly contains it before the next scheduled refresh.
+  function isFinished(match) {
+    const status = first(match, [
+      "status",
+      "match_status",
+      "match_status_str",
+      "status_str",
+      "state",
+      "live_status_name",
+    ]).toLowerCase();
+    return /\\b(completed|complete|finished|match over|match ended|match concluded|abandoned|cancelled|canceled|no result|drawn|tied)\\b|\\b(won|lost) by\\b/.test(status);
+  }
   function card(match) {
     const a = first(match, ["team1", "team1_name", "team1Name", "homeTeam"]) || "Team 1";
     const b = first(match, ["team2", "team2_name", "team2Name", "awayTeam"]) || "Team 2";
@@ -79,7 +92,9 @@
       });
       if (!response.ok) throw new Error("Saved live JSON returned HTTP " + response.status);
       const data = await response.json();
-      const matches = Array.isArray(data.matches) ? data.matches : [];
+      const matches = (Array.isArray(data.matches) ? data.matches : []).filter(
+        (match) => !isFinished(match),
+      );
       $("live-count").textContent =
         matches.length + " live match" + (matches.length === 1 ? "" : "es");
       const updated = data.checkedAt ? new Date(data.checkedAt) : null;
