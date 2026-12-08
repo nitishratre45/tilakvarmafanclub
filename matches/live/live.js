@@ -22,7 +22,9 @@
       "state",
       "live_status_name",
     ]).toLowerCase();
-    return /\b(completed|complete|finished|match over|match ended|match concluded|abandoned|cancelled|canceled|no result|drawn|tied)\b|\b(won|lost) by\b/.test(status);
+    return /\b(completed|complete|finished|match over|match ended|match concluded|abandoned|cancelled|canceled|no result|drawn|tied)\b|\b(won|lost) by\b/.test(
+      status,
+    );
   }
   function card(match) {
     const a = first(match, ["team1", "team1_name", "team1Name", "homeTeam"]) || "Team 1";
