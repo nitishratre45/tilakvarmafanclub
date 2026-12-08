@@ -294,6 +294,10 @@
           .replace(/[^a-z0-9]+/g, " ")
           .trim();
       const candidates = [
+        ...(data.recentInnings || []).map((row) => ({
+          ...row,
+          source: row.source || "Saved verified scorecard",
+        })),
         ...(data.statsguru?.formats?.T20I?.innings || []).map((row) => ({
           ...row,
           format: "T20I",
