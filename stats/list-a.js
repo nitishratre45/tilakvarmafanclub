@@ -1,7 +1,7 @@
 /* List A pilot data loader. Keeps the List A dataset separate from Statsguru/T20I data. */
 (function () {
   "use strict";
-  const url = "/data/list-a.json?v=20261019-list-a-stats-load-fix1";
+  const url = "/data/list-a.json?v=20261208-list-a-data-refresh1";
   window.TilakListAData = window.TilakListAData || { ready: null, data: null };
   window.TilakListAData.ready = fetch(url, { cache: "no-cache" })
     .then(function (response) {
