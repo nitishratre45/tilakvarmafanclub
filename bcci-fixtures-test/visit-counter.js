@@ -13,7 +13,7 @@
       if (localStorage.getItem(storageKey) !== today) {
         response = await fetch(endpoint, {
           method: "POST",
-          headers: { "accept": "application/json" },
+          headers: { accept: "application/json" },
           credentials: "same-origin",
           cache: "no-store",
         });
@@ -21,7 +21,7 @@
       } else {
         response = await fetch(endpoint, {
           method: "GET",
-          headers: { "accept": "application/json" },
+          headers: { accept: "application/json" },
           credentials: "same-origin",
           cache: "no-store",
         });
