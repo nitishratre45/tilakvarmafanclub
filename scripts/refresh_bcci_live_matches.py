@@ -35,6 +35,10 @@ NOT_LIVE_WORDS = (
     "scheduled",
     "not started",
     "completed",
+    "complete",
+    "match over",
+    "match ended",
+    "match concluded",
     "result",
     "finished",
     "abandoned",
@@ -42,6 +46,7 @@ NOT_LIVE_WORDS = (
     "canceled",
     "no result",
     "won by",
+    "lost by",
     "drawn",
     "tied",
 )
