@@ -44,7 +44,7 @@ def main():
     light["supplementalUpdatedAt"] = supplemental.get("updatedAt")
     light["supplementalSource"] = supplemental.get("source")
     light["listedMatchCount"] = len(light["matches"])
-    ARCHIVE.write_text(json.dumps(light, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    ARCHIVE.write_text(json.dumps(light, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Merged {len(list_a)} Rising Stars List A matches into {light['listedMatchCount']} recent matches.")
 
 
