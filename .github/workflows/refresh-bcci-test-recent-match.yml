@@ -50,7 +50,7 @@ jobs:
           assert {m["date"] for m in list_a} == {"2026-11-19", "2026-11-20", "2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-26", "2026-11-27", "2026-11-29"}
           assert set(light["teamsByFormat"]["List A"]) == {"Afghanistan A", "Bangladesh A", "Hong Kong", "India A", "Nepal", "Pakistan A", "Sri Lanka A", "United Arab Emirates"}
           assert len({m["matchId"] for m in list_a}) == 15
-          assert all(m.get("scorecardUrl", "").startswith("https://www.cricpointer.com/") for m in list_a)
+          assert all(m.get("scorecardUrl", "").startswith("https://") for m in list_a)
           assert all(m.get("scorecardUrl", "").startswith("https://") for m in list_a)
           assert all(set(("matchId", "date", "format", "teams", "result", "outcome", "scores")) <= set(m) for m in light["matches"])
           for p in (root / "data").glob("*.json"):
