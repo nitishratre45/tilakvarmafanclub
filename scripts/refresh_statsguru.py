@@ -1412,6 +1412,23 @@ def main():
                 "checkedAt"
             ) or stamp()
             career_formats[target] = merged
+        # The dedicated List A file is the canonical profile dataset. Do not let
+        # an older/partial Statsguru response replace its reconciled career totals.
+        list_a_path = ROOT / "data" / "list-a.json"
+        if list_a_path.exists():
+            try:
+                list_a_data = json.loads(list_a_path.read_text(encoding="utf-8"))
+                list_a_summary = list_a_data.get("summary")
+                if isinstance(list_a_summary, dict) and list_a_summary:
+                    current_list_a = dict(career_formats.get("List A") or {})
+                    for key in field_map:
+                        if list_a_summary.get(key) is not None:
+                            current_list_a[key] = list_a_summary[key]
+                    current_list_a["source"] = list_a_summary.get("source") or list_a_data.get("source") or "Dedicated data/list-a.json"
+                    current_list_a["updatedAt"] = list_a_data.get("updatedAt") or stamp()
+                    career_formats["List A"] = current_list_a
+            except (OSError, json.JSONDecodeError, TypeError):
+                print("List A dedicated snapshot could not be read; retaining the previous career format.")
         data["careerFormats"] = career_formats
         t20i_summary = (new_formats.get("T20I") or {}).get("summary")
         if isinstance(t20i_summary, dict):
