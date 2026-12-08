@@ -2629,7 +2629,7 @@
     const button = $("run-all-workflows");
     if (!button || button.disabled) return;
     const confirmed = window.confirm(
-      "Run all 18 manually runnable GitHub Actions workflows now? This starts multiple jobs that may refresh data, run diagnostics, and update repository files. The event-driven auto-rerun workflow is excluded.",
+      "Run all 25 manually runnable GitHub Actions workflows now? This starts multiple jobs that may refresh data, run diagnostics, and update repository files. The event-driven auto-rerun workflow is excluded.",
     );
     if (!confirmed) return;
     button.disabled = true;
