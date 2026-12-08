@@ -101,7 +101,7 @@ jobs:
             light["supplementalUpdatedAt"] = supplemental.get("updatedAt")
             light["supplementalSource"] = supplemental.get("source")
             light["listedMatchCount"] = len(light["matches"])
-            light_path.write_text(json.dumps(light, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+            light_path.write_text(json.dumps(light, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
             PY
             sleep $((attempt * 2))
           done
