@@ -16,6 +16,8 @@ check("home loads without uncaught JavaScript exceptions", async () => {
   await page.goto(baseURL, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#main-nav");
   await page.waitForTimeout(1200);
+  await page.waitForFunction(() => document.querySelector("#home-recent-innings")?.textContent.includes("Sri Lanka A"));
+  assert.match(await page.locator("#home-recent-innings").innerText(), /53/);
   assert.deepEqual(pageErrors, [], "Uncaught page errors: " + pageErrors.join(" | "));
   await page.close();
 });
@@ -59,6 +61,12 @@ check("dedicated Stats folder opens full Batting/Bowling/Explore page", async ()
     return status.length > 0 && !/Checking update|temporarily unavailable/i.test(status);
   });
   assert.equal(await page.locator("#statsguru-tbody tr").count() > 0, true, "Explore table should render data or an explicit empty state");
+  await page.locator('[data-sg-format="List A"]').click();
+  await page.waitForFunction(() => document.querySelector("#statsguru-summary")?.innerText.includes("2,402"));
+  assert.match(await page.locator("#statsguru-tbody").innerText(), /Sri Lanka A/, "List A innings should include the Rising Stars semi-final");
+  await page.locator('[data-sg-format="All"]').click();
+  await page.waitForFunction(() => document.querySelector("#statsguru-summary")?.innerText.includes("9,438"));
+  assert.match(await page.locator("#statsguru-summary").innerText(), /9,438/, "All formats should combine non-overlapping T20, FC and List A career buckets");
   assert.deepEqual(pageErrors, [], "Stats page errors: " + pageErrors.join(" | "));
   await page.close();
 });
@@ -690,12 +698,13 @@ check("Recent Matches uses the compact team/format index", async () => {
       schemaVersion: 1,
       updatedAt: "2026-10-19T00:00:00Z",
       matchCount: 9000,
-      listedMatchCount: 2,
-      formats: ["T20I", "ODI", "Test"],
-      teamsByFormat: { T20I: ["Australia", "India"], ODI: ["India"], Test: ["India"] },
+      listedMatchCount: 3,
+      formats: ["T20I", "ODI", "Test", "List A"],
+      teamsByFormat: { T20I: ["Australia", "India"], ODI: ["India"], Test: ["India"], "List A": ["India A", "Nepal"] },
       matches: [
         { matchId: "test-ind-aus-1", date: "2026-10-18", format: "T20I", teams: ["India", "Australia"], result: "India won by 10 runs", outcome: { winner: "India", by: { runs: 10 } }, scores: [{ team: "India", runs: 180, wickets: 5, overs: "20" }, { team: "Australia", runs: 170, wickets: 8, overs: "20" }] },
-        { matchId: "test-ind-aus-2", date: "2026-10-17", format: "ODI", teams: ["India", "Australia"], result: "Australia won by 2 wickets", outcome: { winner: "Australia", by: { wickets: 2 } }, scores: [{ team: "India", runs: 250, wickets: 10, overs: "49" }, { team: "Australia", runs: 251, wickets: 8, overs: "48" }] }
+        { matchId: "test-ind-aus-2", date: "2026-10-17", format: "ODI", teams: ["India", "Australia"], result: "Australia won by 2 wickets", outcome: { winner: "Australia", by: { wickets: 2 } }, scores: [{ team: "India", runs: 250, wickets: 10, overs: "49" }, { team: "Australia", runs: 251, wickets: 8, overs: "48" }] },
+        { matchId: "rising-stars-test", date: "2026-11-20", format: "List A", teams: ["India A", "Nepal"], result: "India A won by 306 runs", outcome: { winner: "India A", by: { runs: 306 } }, scores: [{ team: "India A", runs: 332, wickets: 9, overs: "50.0" }, { team: "Nepal", runs: 26, wickets: 10, overs: "11.3" }], scorecardUrl: "https://www.cricbuzz.com/live-cricket-scorecard/177152/inda-vs-nep-4th-match-group-b-acc-mens-asia-cup-rising-stars-2026" }
       ]
     })
   }));
@@ -706,6 +715,11 @@ check("Recent Matches uses the compact team/format index", async () => {
   await page.locator("#rm-format").selectOption("ODI");
   await page.locator(".rm-card").first().waitFor();
   assert((await page.locator(".rm-card").first().innerText()).includes("Australia won by 2 wickets"));
+  await page.locator("#rm-format").selectOption("List A");
+  await page.locator(".rm-card").first().waitFor();
+  assert.match(await page.locator(".rm-card").first().innerText(), /India A vs Nepal/);
+  assert.equal(await page.locator(".rm-open").getAttribute("href"), "https://www.cricbuzz.com/live-cricket-scorecard/177152/inda-vs-nep-4th-match-group-b-acc-mens-asia-cup-rising-stars-2026");
+  assert.equal(await page.locator(".rm-open").getAttribute("target"), "_blank");
   assert.deepEqual(pageErrors, [], "Recent Matches page errors: " + pageErrors.join(" | "));
   await page.close();
 });
