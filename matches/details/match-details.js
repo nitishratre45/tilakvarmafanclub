@@ -1038,9 +1038,7 @@
         // Match team identity first. Team IDs can be reused across competitions,
         // so accepting an ID match alone can select another country's/series' roster.
         const candidates = savedSquads.filter(
-          (squad) =>
-            normalizedName &&
-            normaliseTeamName(squad.teamName) === normalizedName,
+          (squad) => normalizedName && normaliseTeamName(squad.teamName) === normalizedName,
         );
         const idMatches = savedSquads.filter(
           (squad) => id && String(squad.teamId || "").trim() === String(id).trim(),
@@ -1057,9 +1055,7 @@
               Array.isArray(squad.players) &&
               squad.players.length,
           ) ||
-          teamCandidates.find(
-            (squad) => Array.isArray(squad.players) && squad.players.length,
-          ) ||
+          teamCandidates.find((squad) => Array.isArray(squad.players) && squad.players.length) ||
           teamCandidates[0]
         );
       };
