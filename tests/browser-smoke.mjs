@@ -724,6 +724,67 @@ check("Recent Matches uses the compact team/format index", async () => {
   await page.close();
 });
 
+
+check("Rising Stars List A page defaults to India A and shows all four team matches", async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10000);
+  const supplemental = JSON.parse(
+    await readFile(new URL("../data/rising-asia-cup-2026.json", import.meta.url), "utf8"),
+  );
+  const fields = ["matchId", "date", "format", "teams", "result", "outcome", "scores", "event", "venue", "scorecardUrl"];
+  const listA = supplemental.matches.map((row) =>
+    Object.fromEntries(fields.map((field) => [field, row[field]])),
+  );
+  await page.route("**/recent-match-list.json*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        matchCount: 7202,
+        listedMatchCount: listA.length,
+        formats: ["T20I", "ODI", "Test", "List A"],
+        teamsByFormat: {
+          T20I: ["India"],
+          ODI: ["India"],
+          Test: ["India"],
+          "List A": ["Afghanistan A", "Bangladesh A", "Hong Kong", "India A", "Nepal", "Pakistan A", "Sri Lanka A", "United Arab Emirates"],
+        },
+        matches: listA,
+      }),
+    }),
+  );
+  await page.goto(baseURL + "/bcci-fixtures-test/recent-match/?format=List%20A", {
+    waitUntil: "domcontentloaded",
+  });
+  await page.locator(".rm-card").first().waitFor();
+  assert.equal(await page.locator("#rm-format").inputValue(), "List A");
+  assert.equal(await page.locator("#rm-team").inputValue(), "India A");
+  assert.equal(await page.locator(".rm-card").count(), 4);
+  assert.match(await page.locator("#rm-list").innerText(), /Sri Lanka A/);
+  assert.match(await page.locator("#rm-list").innerText(), /Pakistan A/);
+  await page.close();
+});
+
+check("Stats Explore includes List A and combined all-format career totals", async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10000);
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  await page.goto(baseURL + "/stats/?view=statsguru", { waitUntil: "domcontentloaded" });
+  await page.locator("#statsguru-format-label").waitFor();
+  await page.locator('[data-sg-format="List A"]').click();
+  await page.waitForFunction(() =>
+    document.querySelector("#statsguru-note")?.textContent.includes("56 matches"),
+  );
+  assert.match(await page.locator("#statsguru-note").innerText(), /2,402 runs/);
+  await page.locator('[data-sg-format="All"]').click();
+  await page.waitForFunction(() =>
+    document.querySelector("#statsguru-format-label")?.textContent.includes("All"),
+  );
+  assert.deepEqual(pageErrors, [], "Stats Explore page errors: " + pageErrors.join(" | "));
+  await page.close();
+});
+
 try {
   for (const item of checks) {
     try {
