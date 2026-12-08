@@ -16,8 +16,10 @@ async function visitorKey(ip) {
 
 export async function onRequestGet({ env }) {
   if (!env.VISIT_COUNTER) return reply({ error: "Visit counter is not configured." }, 503);
-  const count = Number((await env.VISIT_COUNTER.get("total-visits")) || 0);
-  return reply({ count: Number.isSafeInteger(count) && count >= 0 ? count : 0 });
+  const count = Math.max(1000, Number((await env.VISIT_COUNTER.get("total-visits")) || 1000));
+  const safeCount = Number.isSafeInteger(count) && count >= 1000 ? count : 1000;
+  if (safeCount !== count) await env.VISIT_COUNTER.put("total-visits", String(safeCount));
+  return reply({ count: safeCount });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -33,14 +35,14 @@ export async function onRequestPost({ request, env }) {
   if (ip) {
     const key = "seen:" + (await visitorKey(ip));
     if (await env.VISIT_COUNTER.get(key)) {
-      const current = Number((await env.VISIT_COUNTER.get("total-visits")) || 0);
-      return reply({ count: Number.isSafeInteger(current) && current >= 0 ? current : 0 });
+      const current = Math.max(1000, Number((await env.VISIT_COUNTER.get("total-visits")) || 1000));
+      return reply({ count: Number.isSafeInteger(current) && current >= 1000 ? current : 1000 });
     }
     await env.VISIT_COUNTER.put(key, "1", { expirationTtl: 1800 });
   }
 
-  const current = Number((await env.VISIT_COUNTER.get("total-visits")) || 0);
-  const next = (Number.isSafeInteger(current) && current >= 0 ? current : 0) + 1;
+  const current = Math.max(1000, Number((await env.VISIT_COUNTER.get("total-visits")) || 1000));
+  const next = (Number.isSafeInteger(current) && current >= 1000 ? current : 1000) + 1;
   await env.VISIT_COUNTER.put("total-visits", String(next));
   return reply({ count: next });
 }
