@@ -298,6 +298,10 @@
           ...row,
           source: row.source || "Saved verified scorecard",
         })),
+        ...(data.playerMatches || []).map((row) => ({
+          ...row,
+          source: row.source || "Saved verified match record",
+        })),
         ...(data.statsguru?.formats?.T20I?.innings || []).map((row) => ({
           ...row,
           format: "T20I",
