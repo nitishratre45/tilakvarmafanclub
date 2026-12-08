@@ -1424,11 +1424,19 @@ def main():
                     for key in field_map:
                         if list_a_summary.get(key) is not None:
                             current_list_a[key] = list_a_summary[key]
-                    current_list_a["source"] = list_a_summary.get("source") or list_a_data.get("source") or "Dedicated data/list-a.json"
-                    current_list_a["updatedAt"] = list_a_data.get("updatedAt") or stamp()
+                    current_list_a["source"] = (
+                        list_a_summary.get("source")
+                        or list_a_data.get("source")
+                        or "Dedicated data/list-a.json"
+                    )
+                    current_list_a["updatedAt"] = (
+                        list_a_data.get("updatedAt") or stamp()
+                    )
                     career_formats["List A"] = current_list_a
             except (OSError, json.JSONDecodeError, TypeError):
-                print("List A dedicated snapshot could not be read; retaining the previous career format.")
+                print(
+                    "List A dedicated snapshot could not be read; retaining the previous career format."
+                )
         data["careerFormats"] = career_formats
         t20i_summary = (new_formats.get("T20I") or {}).get("summary")
         if isinstance(t20i_summary, dict):
