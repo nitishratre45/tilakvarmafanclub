@@ -68,7 +68,7 @@
       button = $("live-refresh");
     if (button) button.disabled = true;
     try {
-      const response = await fetch("/matches/live/live-matches.json?v=" + Date.now(), {
+      const response = await fetch("/bcci-fixtures-test/live-matches.json?v=" + Date.now(), {
         cache: "no-store",
       });
       if (!response.ok) throw new Error("Saved live JSON returned HTTP " + response.status);
