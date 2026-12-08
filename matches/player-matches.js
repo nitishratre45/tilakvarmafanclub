@@ -313,17 +313,22 @@
     const selector = $("player-match-format"),
       searchInput = $("player-match-search"),
       selected = selector?.value || "All",
-      query = String(searchInput?.value || "").trim().toLowerCase();
-    const formatMatches = selected === "All" ? matches : matches.filter((r) => r.format === selected);
+      query = String(searchInput?.value || "")
+        .trim()
+        .toLowerCase();
+    const formatMatches =
+      selected === "All" ? matches : matches.filter((r) => r.format === selected);
     const listed = query
       ? formatMatches.filter((r) =>
-          [r.opposition, r.ground, r.venue, r.date, r.format, r.result, r.score]
-            .some((value) => String(value || "").toLowerCase().includes(query)),
+          [r.opposition, r.ground, r.venue, r.date, r.format, r.result, r.score].some((value) =>
+            String(value || "")
+              .toLowerCase()
+              .includes(query),
+          ),
         )
       : formatMatches;
     const count = $("player-match-result-count");
-    if (count)
-      count.textContent = listed.length + " of " + formatMatches.length + " matches";
+    if (count) count.textContent = listed.length + " of " + formatMatches.length + " matches";
     const table = $("player-matches-table");
 
     if (table)

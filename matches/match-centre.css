@@ -1324,7 +1324,6 @@
   }
 }
 
-
 /* Recent Match Centre search and filter toolbar */
 .matches-page .recent-match-history-tools {
   display: grid;
@@ -1350,7 +1349,9 @@
   color: #f4f8ff;
   font: inherit;
   font-size: 13px;
-  transition: border-color .18s ease, box-shadow .18s ease;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
 }
 .matches-page .recent-match-search input::placeholder {
   color: #8294ad;
@@ -1358,7 +1359,7 @@
 .matches-page .recent-match-search input:focus,
 .matches-page .recent-match-filter select:focus {
   border-color: #75cfff;
-  box-shadow: 0 0 0 3px rgba(117, 207, 255, .12);
+  box-shadow: 0 0 0 3px rgba(117, 207, 255, 0.12);
 }
 .matches-page .recent-match-result-count {
   color: #9fb1c8;
