@@ -73,6 +73,7 @@ export async function requireAdmin(request, env) {
     !expires ||
     !signature ||
     !/^\d+$/.test(expires) ||
+    !/^[a-f0-9]{64}$/i.test(signature) ||
     Number(expires) < Math.floor(Date.now() / 1000)
   )
     return false;
@@ -80,9 +81,11 @@ export async function requireAdmin(request, env) {
   const a = hexToBytes(signature);
   const b = hexToBytes(expected);
   if (a.length !== b.length) return false;
-  return crypto.subtle.timingSafeEqual
-    ? crypto.subtle.timingSafeEqual(a, b)
-    : a.every((v, i) => v === b[i]);
+  // Compare every byte; Array.every() short-circuits and can leak the first
+  // differing byte through response timing on runtimes without timingSafeEqual.
+  let mismatch = 0;
+  for (let i = 0; i < b.length; i++) mismatch |= a[i] ^ b[i];
+  return mismatch === 0;
 }
 
 export function clearSession() {
