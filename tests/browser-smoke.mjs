@@ -536,6 +536,25 @@ check("New Zealand official T20I squad renders in Full Match Details", async () 
   page.setDefaultTimeout(12000);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  // The real upcoming-fixtures feed changes over time. Keep this regression test
+  // deterministic by supplying the exact historical BCCI result used to resolve
+  // the match route; the official NZC squad still comes from the saved squad file.
+  await page.route("**/matches/bcci-match-results.json*", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      matches: [{
+        gid: "242109",
+        match_id: "242109",
+        start_date: "2026-10-24",
+        match_short_name: "2nd T20I",
+        match_type: "T20I",
+        team1_name: "India",
+        team2_name: "New Zealand",
+        ground_name: "Ahmedabad",
+      }],
+    }),
+  }));
   await page.goto(
     baseURL + "/matches/details/?date=2026-10-24&match=2nd%20T20I&opponent=New%20Zealand&matchId=242109",
     { waitUntil: "domcontentloaded" },
