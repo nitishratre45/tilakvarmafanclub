@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 INDEX = ROOT / "archive-index.json"
 LIST_INDEX = ROOT / "recent-match-list.json"
+SUPPLEMENTAL_LIST_A = ROOT.parent.parent / "data" / "rising-asia-cup-2026.json"
 ARCHIVES = {
     "T20I": "https://cricsheet.org/downloads/t20s_male_json.zip",
     "ODI": "https://cricsheet.org/downloads/odis_male_json.zip",
@@ -172,12 +173,13 @@ def main():
         index = {"schemaVersion": 1, "updatedAt": datetime.now(timezone.utc).isoformat(), "source": "https://cricsheet.org/", "attribution": ATTRIBUTION, "formats": list(ARCHIVES), "matchCount": len(index_rows), "matches": index_rows}
         INDEX.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
-        # The landing page displays five matches per team/format. Keep its catalog
-        # small; the full index remains available to detail and scorecard pages.
+        # The landing page displays five matches per team/format. Keep its
+        # international catalog small, then merge the verified List A overlay
+        # (India A's ACC Men's Asia Cup Rising Stars 2026 appearances).
         teams_by_format = {fmt: sorted({team for row in index_rows if row.get("format") == fmt for team in row.get("teams", [])}) for fmt in ARCHIVES}
         counts = {}
         light_rows = []
-        light_fields = ("matchId", "date", "format", "teams", "result", "outcome", "scores")
+        light_fields = ("matchId", "date", "format", "teams", "result", "outcome", "scores", "event", "venue", "scorecardUrl")
         for row in index_rows:
             fmt = row.get("format", "")
             row_is_needed = False
@@ -189,13 +191,30 @@ def main():
                     counts[key] = seen + 1
             if row_is_needed:
                 light_rows.append({key: row.get(key) for key in light_fields})
+
+        supplemental = json.loads(SUPPLEMENTAL_LIST_A.read_text(encoding="utf-8"))
+        supplemental_rows = supplemental.get("matches", [])
+        if supplemental.get("format") != "List A" or not supplemental_rows:
+            raise ValueError("Verified List A supplemental match file is missing or invalid")
+        for row in supplemental_rows:
+            required = ("matchId", "date", "teams", "result", "scores", "scorecardUrl")
+            if not all(row.get(field) for field in required):
+                raise ValueError("Incomplete supplemental List A match: " + str(row.get("matchId")))
+            if row.get("format") != "List A" or len(row.get("teams", [])) != 2:
+                raise ValueError("Invalid supplemental List A match format/teams: " + str(row.get("matchId")))
+            light_rows.append({key: row.get(key) for key in light_fields})
+        teams_by_format["List A"] = sorted({
+            team for row in supplemental_rows for team in row.get("teams", [])
+        })
+        light_formats = list(ARCHIVES) + ["List A"]
         light_index = {
             "schemaVersion": 1,
             "updatedAt": index["updatedAt"],
             "source": index["source"],
-            "attribution": index["attribution"],
-            "formats": index["formats"],
+            "attribution": index["attribution"] + " List A supplement: verified ACC Men's Asia Cup Rising Stars 2026 scorecards.",
+            "formats": light_formats,
             "matchCount": len(index_rows),
+            "supplementalMatchCount": len(supplemental_rows),
             "listedMatchCount": len(light_rows),
             "teamsByFormat": teams_by_format,
             "matches": light_rows,
