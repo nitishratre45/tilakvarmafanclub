@@ -106,7 +106,7 @@
       index = await r.json();
       const fixtureTeams = params.getAll("team");
       const teams = [...new Set(index.teamsByFormat?.[formatSel.value] || [])].sort();
-      const requested = params.get("team") || fixtureTeams[0] || "India";
+      const requested = params.get("team") || fixtureTeams[0] || (formatSel.value === "List A" ? "India A" : "India");
       teamSel.innerHTML = teams
         .map(
           (t) =>
@@ -140,7 +140,7 @@
         .join("");
       if (teams.some((t) => norm(t) === norm(current)))
         teamSel.value = teams.find((t) => norm(t) === norm(current));
-      else teamSel.value = teams.includes("India") ? "India" : teams[0] || "";
+      else teamSel.value = teams.includes(formatSel.value === "List A" ? "India A" : "India") ? (formatSel.value === "List A" ? "India A" : "India") : teams[0] || "";
       render();
     }
   });
