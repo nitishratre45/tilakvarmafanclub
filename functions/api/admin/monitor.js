@@ -228,6 +228,20 @@ export async function onRequest({ request, env }) {
           202,
         );
       }
+      if (body.action === "match-refresh") {
+        await github(env, "/actions/workflows/refresh-upcoming-matches.yml/dispatches", {
+          method: "POST",
+          body: JSON.stringify({ ref: "main" }),
+        });
+        return json(
+          {
+            ok: true,
+            message:
+              "Match details refresh queued. The pipeline will refresh verified squad-confirmed fixtures and their saved details.",
+          },
+          202,
+        );
+      }
       if (body.action === "news-refresh") {
         await github(env, "/actions/workflows/refresh-tilak-news.yml/dispatches", {
           method: "POST",
