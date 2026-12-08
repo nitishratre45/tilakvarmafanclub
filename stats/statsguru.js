@@ -1204,6 +1204,9 @@
       (selectedFormat === "List A" && !sg.formats?.["List A"]?.summary);
     const listASummary = source.summary || {};
     const listAInningsCount = source.innings.length;
+    const listAMatchCount = Array.isArray(source.matchAppearances)
+      ? source.matchAppearances.length
+      : listAInningsCount;
     note.textContent =
       selectedFormat === "List A"
         ? "SOURCE: Dedicated data/list-a.json dataset · " +
@@ -1215,7 +1218,7 @@
           " runs. " +
           listAInningsCount +
           " saved batting-innings rows and " +
-          Number(source.matchAppearances?.length || listAInningsCount).toLocaleString("en-IN") +
+          Number(listAMatchCount || listAInningsCount).toLocaleString("en-IN") +
           " saved match-appearance records; historical coverage remains partial."
         : selectedFormat === "All"
           ? "LAST UPDATE: " + formatIndiaTimestamp(sg.updatedAt || "timestamp unavailable")
