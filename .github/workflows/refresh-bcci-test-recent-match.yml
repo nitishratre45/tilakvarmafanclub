@@ -51,7 +51,6 @@ jobs:
           assert set(light["teamsByFormat"]["List A"]) == {"Afghanistan A", "Bangladesh A", "Hong Kong", "India A", "Nepal", "Pakistan A", "Sri Lanka A", "United Arab Emirates"}
           assert len({m["matchId"] for m in list_a}) == 15
           assert all(m.get("scorecardUrl", "").startswith("https://") for m in list_a)
-          assert all(m.get("scorecardUrl", "").startswith("https://") for m in list_a)
           assert all(set(("matchId", "date", "format", "teams", "result", "outcome", "scores")) <= set(m) for m in light["matches"])
           for p in (root / "data").glob("*.json"):
               d = json.loads(p.read_text())
