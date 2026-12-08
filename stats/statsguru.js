@@ -161,6 +161,7 @@
               ...(saved || {}),
               summary: hasSummary ? saved.summary : fallback,
               innings: Array.isArray(saved?.innings) ? saved.innings : [],
+              appearances: Array.isArray(saved?.appearances) ? saved.appearances : [],
               careerBreakdown: Array.isArray(saved?.careerBreakdown) ? saved.careerBreakdown : [],
             };
           }
@@ -206,6 +207,12 @@
       return {
         summary,
         innings: all,
+        matchAppearances: parts.flatMap((f) =>
+          (Array.isArray(f.appearances) && f.appearances.length ? f.appearances : f.innings).map((row) => ({
+            ...row,
+            format: row.format || f.format,
+          })),
+        ),
         breakdown: parts.flatMap((f) =>
           Array.isArray(f.careerBreakdown) ? f.careerBreakdown : [],
         ),
@@ -227,6 +234,9 @@
     return {
       summary: withInferredBalls(hasSavedSummary ? entry.summary : fallbackSummary || null),
       innings: Array.isArray(entry.innings) ? entry.innings : [],
+      matchAppearances: Array.isArray(entry.appearances) && entry.appearances.length
+        ? entry.appearances
+        : Array.isArray(entry.innings) ? entry.innings : [],
       breakdown: Array.isArray(entry.careerBreakdown) ? entry.careerBreakdown : [],
       formats,
     };
@@ -819,7 +829,9 @@
     if (!data) return;
     const sg = data.statsguru || {},
       source = sourceData(),
-      rows = source.innings.slice();
+      rows = (selectedCategory === "matchlist" && Array.isArray(source.matchAppearances)
+        ? source.matchAppearances
+        : source.innings).slice();
     const stamp = formatIndiaTimestamp(sg.updatedAt || "Waiting for update");
     $("statsguru-updated").textContent = "LAST UPDATE: " + stamp;
     $("statsguru-format-label").textContent =
@@ -1195,7 +1207,9 @@
           Number(listASummary.runs || 0).toLocaleString("en-IN") +
           " runs. " +
           listAInningsCount +
-          " saved batting-innings rows; historical match-by-match coverage is still partial."
+          " saved batting-innings rows and " +
+          Number(source.matchAppearances?.length || listAInningsCount).toLocaleString("en-IN") +
+          " saved match-appearance records; historical coverage remains partial."
         : selectedFormat === "All"
           ? "LAST UPDATE: " + formatIndiaTimestamp(sg.updatedAt || "timestamp unavailable")
           : domesticSummaryOnly
@@ -1353,6 +1367,7 @@
         data.statsguru.formats["List A"] = {
           summary: listA.summary || null,
           innings: Array.isArray(listA.innings) ? listA.innings : [],
+          appearances: Array.isArray(listA.appearances) ? listA.appearances : [],
           careerBreakdown: Array.isArray(listA.careerBreakdown) ? listA.careerBreakdown : [],
           bowlingInnings: Array.isArray(listA.bowlingInnings) ? listA.bowlingInnings : [],
           fieldingInnings: Array.isArray(listA.fieldingInnings) ? listA.fieldingInnings : [],
