@@ -208,10 +208,12 @@
         summary,
         innings: all,
         matchAppearances: parts.flatMap((f) =>
-          (Array.isArray(f.appearances) && f.appearances.length ? f.appearances : f.innings).map((row) => ({
-            ...row,
-            format: row.format || f.format,
-          })),
+          (Array.isArray(f.appearances) && f.appearances.length ? f.appearances : f.innings).map(
+            (row) => ({
+              ...row,
+              format: row.format || f.format,
+            }),
+          ),
         ),
         breakdown: parts.flatMap((f) =>
           Array.isArray(f.careerBreakdown) ? f.careerBreakdown : [],
@@ -234,9 +236,12 @@
     return {
       summary: withInferredBalls(hasSavedSummary ? entry.summary : fallbackSummary || null),
       innings: Array.isArray(entry.innings) ? entry.innings : [],
-      matchAppearances: Array.isArray(entry.appearances) && entry.appearances.length
-        ? entry.appearances
-        : Array.isArray(entry.innings) ? entry.innings : [],
+      matchAppearances:
+        Array.isArray(entry.appearances) && entry.appearances.length
+          ? entry.appearances
+          : Array.isArray(entry.innings)
+            ? entry.innings
+            : [],
       breakdown: Array.isArray(entry.careerBreakdown) ? entry.careerBreakdown : [],
       formats,
     };
@@ -829,9 +834,11 @@
     if (!data) return;
     const sg = data.statsguru || {},
       source = sourceData(),
-      rows = (selectedCategory === "matchlist" && Array.isArray(source.matchAppearances)
-        ? source.matchAppearances
-        : source.innings).slice();
+      rows = (
+        selectedCategory === "matchlist" && Array.isArray(source.matchAppearances)
+          ? source.matchAppearances
+          : source.innings
+      ).slice();
     const stamp = formatIndiaTimestamp(sg.updatedAt || "Waiting for update");
     $("statsguru-updated").textContent = "LAST UPDATE: " + stamp;
     $("statsguru-format-label").textContent =
