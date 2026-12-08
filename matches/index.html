@@ -139,7 +139,12 @@
                 <h3 id="recent-match-history-title">RECENT <em>MATCHES</em></h3>
                 <p>Tilak Varma’s match-by-match batting record, newest first.</p>
               </div>
-              <label class="recent-match-filter">
+              <div class="recent-match-history-tools">
+                <label class="recent-match-search">
+                  <span class="sr-only">Search recent matches</span>
+                  <input id="player-match-search" type="search" placeholder="Search opponent, ground, date…" autocomplete="off" />
+                </label>
+                <label class="recent-match-filter">
                 <span class="sr-only">Filter recent matches by format</span>
                 <select id="player-match-format">
                   <option value="All">All formats</option>
@@ -150,7 +155,9 @@
                   <option value="FC">First-class</option>
                   <option value="List A">List A</option>
                 </select>
-              </label>
+                </label>
+                <span class="recent-match-result-count" id="player-match-result-count" aria-live="polite">Loading matches…</span>
+              </div>
             </div>
             <div class="recent-match-table-scroll">
               <table class="recent-match-table">
