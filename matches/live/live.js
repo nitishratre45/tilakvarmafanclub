@@ -42,12 +42,18 @@
       "series_name",
     ]);
     const venue = first(match, ["venue", "venue_name", "ground_name"]);
-    const delayed = /delay/i.test(status);
+    const badge = /pre[\\s-]?match/i.test(status)
+      ? "PRE-MATCH"
+      : /delay/i.test(status)
+        ? "DELAYED"
+        : /break|stumps|lunch|tea|drinks/i.test(status)
+          ? "BREAK"
+          : "LIVE";
     return (
       '<article class="live-card"><div class="live-card-head"><span>' +
       esc(venue || "BCCI live match") +
       '</span><span class="live-badge">' +
-      (delayed ? "DELAYED" : "LIVE") +
+      badge +
       "</span></div>" +
       (title ? '<div class="live-title">' + esc(title) + "</div>" : "") +
       '<div class="live-teams"><span class="team-name">' +
