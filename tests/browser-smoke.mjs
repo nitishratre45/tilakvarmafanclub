@@ -531,6 +531,36 @@ check("video hub puts the newest published BCCI video first", async () => {
   await page.close();
 });
 
+check("dedicated Live Matches page reads the refreshed BCCI feed", async () => {
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10000);
+  await page.route("**/bcci-fixtures-test/live-matches.json*", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      checkedAt: "2026-12-08T06:00:00Z",
+      status: "updated-from-bcci-live-scores",
+      matchCount: 1,
+      matches: [{
+        id: "live-browser-test",
+        team1: "India",
+        team2: "New Zealand",
+        score1: "120/3",
+        score2: "—",
+        status: "Innings break",
+        match: "2nd T20I",
+        venue: "Ahmedabad",
+      }],
+    }),
+  }));
+  await page.goto(baseURL + "/matches/live/", { waitUntil: "domcontentloaded" });
+  await page.locator(".live-card").waitFor();
+  assert.match(await page.locator("#live-count").innerText(), /1 live match/);
+  assert.match(await page.locator("#live-grid").innerText(), /India/);
+  assert.match(await page.locator("#live-grid").innerText(), /New Zealand/);
+  await page.close();
+});
+
 check("New Zealand official T20I squad renders in Full Match Details", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(12000);
