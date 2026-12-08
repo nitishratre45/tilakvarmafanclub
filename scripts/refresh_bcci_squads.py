@@ -22,12 +22,18 @@ TEAMS = (("6", "India"), ("4", "West Indies"))
 
 
 def fetch(team_id, expected_name):
+    edak = os.environ.get("ELIPSE_EDAK", "").strip()
+    if not edak:
+        raise RuntimeError(
+            "Missing ELIPSE_EDAK secret; the official squads endpoint requires the configured BCCI provider credential"
+        )
     req = Request(
         BASE_URL + team_id,
         headers={
             "User-Agent": "Mozilla/5.0 (compatible; TilakVarmaFanClubSquads/1.0)",
             "Accept": "application/json, text/plain, */*",
             "Referer": "https://www.bcci.tv/",
+            "edak": edak,
         },
     )
     with urlopen(req, timeout=35) as response:
