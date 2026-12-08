@@ -558,6 +558,7 @@ check("dedicated Live Matches page reads the refreshed BCCI feed", async () => {
   assert.match(await page.locator("#live-count").innerText(), /1 live match/);
   assert.match(await page.locator("#live-grid").innerText(), /India/);
   assert.match(await page.locator("#live-grid").innerText(), /New Zealand/);
+  assert.equal(await page.locator(".live-badge").innerText(), "BREAK");
   await page.close();
 });
 
