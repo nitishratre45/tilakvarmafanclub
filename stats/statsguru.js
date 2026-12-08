@@ -1346,7 +1346,10 @@
   });
   Promise.all([
     window.TilakSiteData.load(),
-    window.TilakListAData?.ready || Promise.resolve(null),
+    window.TilakListAData?.ready?.catch((error) => {
+      console.error("List A stats could not be loaded; saved career totals remain available:", error);
+      return null;
+    }) || Promise.resolve(null),
     fetch("/data/youth-odi.json?v=20261018-u19-world-cup", { cache: "no-cache" })
       .then((response) => {
         if (!response.ok) throw new Error("Youth ODI JSON request failed: " + response.status);
