@@ -28,6 +28,8 @@ jobs:
         run: python -m py_compile bcci-fixtures-test/recent-match/build_cricsheet_archive.py scripts/merge_recent_match_list.py
       - name: Download Cricsheet archives and save JSON scorecards
         run: python -u bcci-fixtures-test/recent-match/build_cricsheet_archive.py
+      - name: Merge verified Rising Stars List A matches
+        run: python scripts/merge_recent_match_list.py
       - name: Validate archive index and format bundles
         run: |
           python -m json.tool bcci-fixtures-test/recent-match/archive-index.json >/dev/null
