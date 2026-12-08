@@ -103,7 +103,7 @@ jobs:
                 body: [
                   'A clean Matches folder audit passed.',
                   '',
-                  `Files scanned: ${${JSON.parse(require('fs').readFileSync('artifacts/matches-audit.json', 'utf8')).filesScanned}`,
+                  'The latest audit found zero errors and zero warnings.',
                   `Workflow run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
                 ].join(String.fromCharCode(10))
               });
