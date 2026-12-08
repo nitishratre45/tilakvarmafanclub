@@ -1,33 +1,28 @@
 {
   "manager": "Tilak News Pipeline Manager",
-  "generatedAt": "2026-12-07T11:54:59.164899+00:00",
-  "status": "warning",
-  "jsonFilesScanned": 781,
-  "validJsonFiles": 781,
+  "generatedAt": "2026-12-08T13:33:21.328242+00:00",
+  "status": "healthy",
+  "jsonFilesScanned": 855,
+  "validJsonFiles": 855,
   "invalidJsonFiles": [],
-  "totalJsonBytes": 155118124,
+  "totalJsonBytes": 213412180,
   "raw": {
     "candidateRecords": 37,
     "articleUrls": 200,
-    "articlePagesFetched": 199,
-    "articleFetchErrors": 1,
+    "articlePagesFetched": 200,
+    "articleFetchErrors": 0,
     "records": 37
   },
   "news": {
     "records": 48,
     "declaredCount": 48,
     "countConsistent": true,
-    "findings": [
-      {
-        "severity": "warning",
-        "issue": "1 BCCI article page(s) failed to fetch"
-      }
-    ],
+    "findings": [],
     "errors": 0,
-    "warnings": 1
+    "warnings": 0
   },
   "contentVerification": {
-    "checkedAt": "2026-12-07T11:54:57.688746+00:00",
+    "checkedAt": "2026-12-08T13:33:19.678303+00:00",
     "liveUrlsMatched": 37,
     "unverifiedRecordsExcluded": 0,
     "nonMatchingArticlesSkipped": 163,
@@ -54,7 +49,7 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 910,
+      "bytes": 698,
       "valid": true
     },
     {
@@ -124,7 +119,7 @@
     },
     {
       "path": "data/list-a.json",
-      "bytes": 74088,
+      "bytes": 117192,
       "valid": true
     },
     {
@@ -139,12 +134,12 @@
     },
     {
       "path": "data/repo-health.json",
-      "bytes": 35980,
+      "bytes": 36014,
       "valid": true
     },
     {
       "path": "data/automation-repo-monitor.json",
-      "bytes": 218587,
+      "bytes": 201126,
       "valid": true
     },
     {
@@ -163,8 +158,13 @@
       "valid": true
     },
     {
+      "path": "data/rising-asia-cup-2026.json",
+      "bytes": 14841,
+      "valid": true
+    },
+    {
       "path": "data/site-data.json",
-      "bytes": 809470,
+      "bytes": 813749,
       "valid": true
     },
     {
@@ -199,17 +199,17 @@
     },
     {
       "path": "News/newsjson.json",
-      "bytes": 504680,
+      "bytes": 504814,
       "valid": true
     },
     {
       "path": "News/news-pipeline-report.json",
-      "bytes": 111560,
+      "bytes": 111670,
       "valid": true
     },
     {
       "path": "News/raw-news-pages.json",
-      "bytes": 285036,
+      "bytes": 284962,
       "valid": true
     },
     {
@@ -3209,7 +3209,7 @@
     },
     {
       "path": "SMAT/data/hyd_scoreboards/json/f6e98bd5-d110-4742-9d22-062cc8f3043c.json",
-      "bytes": 57207,
+      "bytes": 57155,
       "valid": true
     },
     {
@@ -3269,7 +3269,7 @@
     },
     {
       "path": "SMAT/data/hyd_scoreboards/json/cd95f41a-def1-4577-be7e-a49e0bdae8aa.json",
-      "bytes": 55460,
+      "bytes": 55452,
       "valid": true
     },
     {
@@ -3484,12 +3484,12 @@
     },
     {
       "path": "bcci-fixtures-test/recent-match/archive-index.json",
-      "bytes": 4064630,
+      "bytes": 4070279,
       "valid": true
     },
     {
       "path": "bcci-fixtures-test/recent-match/recent-match-list.json",
-      "bytes": 174288,
+      "bytes": 399280,
       "valid": true
     },
     {
@@ -3719,7 +3719,7 @@
     },
     {
       "path": "bcci-fixtures-test/recent-match/data/t20i-2026.json",
-      "bytes": 3919899,
+      "bytes": 3939252,
       "valid": true
     },
     {
@@ -3899,7 +3899,7 @@
     },
     {
       "path": "bcci-fixtures-test/recent-match/data/odi-2026.json",
-      "bytes": 939085,
+      "bytes": 993924,
       "valid": true
     },
     {
@@ -3949,6 +3949,371 @@
     },
     {
       "path": "bcci-fixtures-test/recent-match/data/test-2019.json",
+      "bytes": 477608,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2006.json",
+      "bytes": 885491,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2004.json",
+      "bytes": 566344,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2018.json",
+      "bytes": 507459,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2012.json",
+      "bytes": 610618,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2021.json",
+      "bytes": 590541,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2022.json",
+      "bytes": 1117783,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2004.json",
+      "bytes": 225814,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2016.json",
+      "bytes": 577619,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2020.json",
+      "bytes": 493570,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2007.json",
+      "bytes": 257629,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2005.json",
+      "bytes": 490167,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2012.json",
+      "bytes": 570967,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2023.json",
+      "bytes": 1471134,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2025.json",
+      "bytes": 561483,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2016.json",
+      "bytes": 629447,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2024.json",
+      "bytes": 660206,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2017.json",
+      "bytes": 376732,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2002.json",
+      "bytes": 22440,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2008.json",
+      "bytes": 110295,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2009.json",
+      "bytes": 851054,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2013.json",
+      "bytes": 603948,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2021.json",
+      "bytes": 477207,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2019.json",
+      "bytes": 1455153,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2013.json",
+      "bytes": 911162,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2021.json",
+      "bytes": 2024962,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2003.json",
+      "bytes": 850277,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2026.json",
+      "bytes": 3939252,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2025.json",
+      "bytes": 833484,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2015.json",
+      "bytes": 938965,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2008.json",
+      "bytes": 719327,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2018.json",
+      "bytes": 672135,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2013.json",
+      "bytes": 290253,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2015.json",
+      "bytes": 328558,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2014.json",
+      "bytes": 785124,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2023.json",
+      "bytes": 448542,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2017.json",
+      "bytes": 648432,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2014.json",
+      "bytes": 578295,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2022.json",
+      "bytes": 3133362,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2008.json",
+      "bytes": 581536,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2015.json",
+      "bytes": 587690,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2024.json",
+      "bytes": 724994,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2007.json",
+      "bytes": 1099040,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2011.json",
+      "bytes": 151070,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2025.json",
+      "bytes": 3754624,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2023.json",
+      "bytes": 2477629,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2011.json",
+      "bytes": 1014006,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2010.json",
+      "bytes": 783159,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2014.json",
+      "bytes": 405703,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2020.json",
+      "bytes": 327001,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2010.json",
+      "bytes": 570666,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2026.json",
+      "bytes": 417241,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2024.json",
+      "bytes": 4400039,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2018.json",
+      "bytes": 774591,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2009.json",
+      "bytes": 543424,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2022.json",
+      "bytes": 597939,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2017.json",
+      "bytes": 770924,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2007.json",
+      "bytes": 401913,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2006.json",
+      "bytes": 56492,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2005.json",
+      "bytes": 22843,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2009.json",
+      "bytes": 336894,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2003.json",
+      "bytes": 275800,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2005.json",
+      "bytes": 314531,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2026.json",
+      "bytes": 993924,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2016.json",
+      "bytes": 619438,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2012.json",
+      "bytes": 501521,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2001.json",
+      "bytes": 10188,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2002.json",
+      "bytes": 27165,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2011.json",
+      "bytes": 542631,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/odi-2019.json",
+      "bytes": 932928,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/t20i-2010.json",
+      "bytes": 402466,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2020.json",
+      "bytes": 288559,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2006.json",
+      "bytes": 543120,
+      "valid": true
+    },
+    {
+      "path": "bcci-fixtures-test/recent-match/data/data/test-2019.json",
       "bytes": 477608,
       "valid": true
     }
