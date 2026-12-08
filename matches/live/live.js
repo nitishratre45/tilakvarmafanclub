@@ -42,7 +42,7 @@
       "series_name",
     ]);
     const venue = first(match, ["venue", "venue_name", "ground_name"]);
-    const badge = /pre[\\s-]?match/i.test(status)
+    const badge = /pre[\s-]?match/i.test(status)
       ? "PRE-MATCH"
       : /delay/i.test(status)
         ? "DELAYED"
