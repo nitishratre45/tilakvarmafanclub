@@ -8,6 +8,7 @@ on:
     paths:
       - "bcci-fixtures-test/recent-match/build_cricsheet_archive.py"
       - "data/rising-asia-cup-2026.json"
+      - "scripts/merge_recent_match_list.py"
       - ".github/workflows/refresh-bcci-test-recent-match.yml"
 permissions:
   contents: write
@@ -24,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate builder
-        run: python -m py_compile bcci-fixtures-test/recent-match/build_cricsheet_archive.py
+        run: python -m py_compile bcci-fixtures-test/recent-match/build_cricsheet_archive.py scripts/merge_recent_match_list.py
       - name: Download Cricsheet archives and save JSON scorecards
         run: python -u bcci-fixtures-test/recent-match/build_cricsheet_archive.py
       - name: Validate archive index and format bundles
@@ -85,24 +86,7 @@ jobs:
             cp -a "$backup_dir/data" bcci-fixtures-test/recent-match/data
             cp "$backup_dir/archive-index.json" bcci-fixtures-test/recent-match/archive-index.json
             cp "$backup_dir/recent-match-list.json" bcci-fixtures-test/recent-match/recent-match-list.json
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          root = Path("bcci-fixtures-test/recent-match")
-          light_path = root / "recent-match-list.json"
-          light = json.loads(light_path.read_text(encoding="utf-8"))
-          supplemental = json.loads(Path("data/rising-asia-cup-2026.json").read_text(encoding="utf-8"))
-          fields = ("matchId", "date", "format", "teams", "result", "outcome", "scores", "event", "venue", "scorecardUrl")
-          list_a = [{key: row.get(key) for key in fields} for row in supplemental["matches"]]
-          international = [row for row in light["matches"] if row.get("format") != "List A"]
-          light["matches"] = sorted(international + list_a, key=lambda row: (row.get("date", ""), row.get("matchId", "")), reverse=True)
-          light.setdefault("teamsByFormat", {})["List A"] = sorted({team for row in list_a for team in row.get("teams", [])})
-          light["supplementalMatchCount"] = len(list_a)
-          light["supplementalUpdatedAt"] = supplemental.get("updatedAt")
-          light["supplementalSource"] = supplemental.get("source")
-          light["listedMatchCount"] = len(light["matches"])
-          light_path.write_text(json.dumps(light, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-          PY
+          python scripts/merge_recent_match_list.py
             sleep $((attempt * 2))
           done
           rm -rf "$backup_dir"
