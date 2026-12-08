@@ -311,9 +311,20 @@
     };
 
     const selector = $("player-match-format"),
-      selected = selector?.value || "All";
-    const listed = selected === "All" ? matches : matches.filter((r) => r.format === selected),
-      table = $("player-matches-table");
+      searchInput = $("player-match-search"),
+      selected = selector?.value || "All",
+      query = String(searchInput?.value || "").trim().toLowerCase();
+    const formatMatches = selected === "All" ? matches : matches.filter((r) => r.format === selected);
+    const listed = query
+      ? formatMatches.filter((r) =>
+          [r.opposition, r.ground, r.venue, r.date, r.format, r.result, r.score]
+            .some((value) => String(value || "").toLowerCase().includes(query)),
+        )
+      : formatMatches;
+    const count = $("player-match-result-count");
+    if (count)
+      count.textContent = listed.length + " of " + formatMatches.length + " matches";
+    const table = $("player-matches-table");
 
     if (table)
       table.innerHTML = listed.length
@@ -358,7 +369,9 @@
   }
   let snapshot = null;
   const selector = $("player-match-format");
+  const searchInput = $("player-match-search");
   if (selector) selector.addEventListener("change", () => snapshot && render(snapshot));
+  if (searchInput) searchInput.addEventListener("input", () => snapshot && render(snapshot));
   const scorecardsPromise = fetch(
     "/matches/scorecards/index.json?v=20261015-recent-scorecard-links",
     { cache: "no-store" },
