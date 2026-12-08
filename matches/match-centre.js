@@ -341,7 +341,7 @@
           })
           .join("");
         const next = fixtures[0];
-        const tm = String(next.time || "00:00").match(/^(\\d{1,2}):(\\d{2})/);
+        const tm = String(next.time || "00:00").match(/^(\d{1,2}):(\d{2})/);
         const target = Date.parse(
           String(next.date) +
             "T" +
