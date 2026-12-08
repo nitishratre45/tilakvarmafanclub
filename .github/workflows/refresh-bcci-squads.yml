@@ -30,6 +30,8 @@ jobs:
       - name: Fetch India and West Indies squads
         id: refresh
         continue-on-error: true
+        env:
+          ELIPSE_EDAK: ${{ secrets.ELIPSE_EDAK }}
         run: python scripts/refresh_bcci_squads.py
       - name: Validate squads snapshot
         run: |
