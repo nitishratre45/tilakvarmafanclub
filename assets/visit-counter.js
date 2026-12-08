@@ -11,7 +11,7 @@
       counter = document.createElement("small");
       counter.className = "brand-visit-count";
       counter.setAttribute("aria-live", "polite");
-      counter.innerHTML = '👁 <span class="site-visit-count">…</span> visits';
+      counter.innerHTML = '👁 <span class="site-visit-count">…</span>';
       copy.appendChild(counter);
     }
     const value = counter.querySelector(".site-visit-count");
