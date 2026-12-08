@@ -1116,16 +1116,15 @@
       const awayDisplayPlayers = enrichPlayers(awayPlayers, opponentSquad);
       showPlayers("squad-team-list", homeDisplayPlayers);
       showPlayers("squad-opponent-list", awayDisplayPlayers);
+      let squadAvailabilityNote = "";
       if (!homePlayers.length || !awayPlayers.length) {
         const missingSides = [!homePlayers.length ? a : "", !awayPlayers.length ? b : ""]
           .filter(Boolean)
           .join(" and ");
-        set(
-          "playing-xi-note",
+        squadAvailabilityNote =
           "Squad data is not available for " +
-            missingSides +
-            ". Official squad snapshot is missing or does not include this team/format yet. Existing match details are unchanged.",
-        );
+          missingSides +
+          ". Official squad snapshot is missing or does not include this team/format yet. Existing match details are unchanged.";
       }
       if (squadsSnapshot?.checkedAt) {
         set(
@@ -1147,8 +1146,13 @@
       }
       set(
         "playing-xi-note",
-        detail.playingXIStatus ||
-          "Playing XI is not confirmed in saved data. Add only official announcements.",
+        [
+          squadAvailabilityNote,
+          detail.playingXIStatus ||
+            "Playing XI is not confirmed in saved data. Add only official announcements.",
+        ]
+          .filter(Boolean)
+          .join(" "),
       );
       set(
         "pitch-report",
