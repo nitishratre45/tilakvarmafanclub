@@ -87,7 +87,7 @@
               esc(url) +
               '"' +
               externalLinkAttrs +
-              '>Open full scorecard ↗</a></div></article>'
+              ">Open full scorecard ↗</a></div></article>"
             );
           })
           .join("")
