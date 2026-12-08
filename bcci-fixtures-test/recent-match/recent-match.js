@@ -14,7 +14,7 @@
   const params = new URLSearchParams(location.search);
   const teamSel = $("rm-team"),
     formatSel = $("rm-format");
-  if (params.get("format") && ["T20I", "ODI", "Test"].includes(params.get("format")))
+  if (params.get("format") && ["T20I", "ODI", "Test", "List A"].includes(params.get("format")))
     formatSel.value = params.get("format");
   function scoreline(m) {
     return (m.scores || [])
@@ -31,11 +31,16 @@
       .slice(0, 5);
     const meta = $("rm-meta");
     if (meta) {
+      const listedCount = (index.matches || []).filter(
+        (m) => m.format === format && (m.teams || []).some((t) => norm(t) === norm(team)),
+      ).length;
       meta.textContent =
-        (index.matchCount || 0).toLocaleString() +
-        " saved international matches · " +
+        listedCount.toLocaleString() +
+        " listed " +
         format +
-        " · Source snapshot " +
+        " matches for " +
+        team +
+        " · Snapshot " +
         String(index.updatedAt || "").slice(0, 10);
     }
     $("rm-list").innerHTML = rows.length
@@ -45,17 +50,22 @@
             const winner = norm((m.outcome || {}).winner);
             const result = String(m.result || "Result unavailable");
             const outcome = winner ? (winner === norm(team) ? "W" : "L") : "N";
-            const url =
-              "/bcci-fixtures-test/recent-match/recent-scorecard/?matchId=" +
-              encodeURIComponent(m.matchId) +
-              "&format=" +
-              encodeURIComponent(m.format) +
-              "&team=" +
-              encodeURIComponent(team) +
-              (params.get("returnTo") && params.get("returnTo").startsWith("/matches/details/")
-                ? "&returnTo=" +
-                  encodeURIComponent(params.get("returnTo") + "#recent-match-results")
-                : "");
+            const externalScorecardUrl = String(m.scorecardUrl || "").trim();
+            const url = externalScorecardUrl
+              ? externalScorecardUrl
+              : "/bcci-fixtures-test/recent-match/recent-scorecard/?matchId=" +
+                encodeURIComponent(m.matchId) +
+                "&format=" +
+                encodeURIComponent(m.format) +
+                "&team=" +
+                encodeURIComponent(team) +
+                (params.get("returnTo") && params.get("returnTo").startsWith("/matches/details/")
+                  ? "&returnTo=" +
+                    encodeURIComponent(params.get("returnTo") + "#recent-match-results")
+                  : "");
+            const externalLinkAttrs = externalScorecardUrl
+              ? ' target="_blank" rel="noopener noreferrer"'
+              : "";
             return (
               '<article class="rm-card"><div class="rm-badge ' +
               (outcome === "W" ? "win" : outcome === "L" ? "loss" : "") +
@@ -75,7 +85,9 @@
               esc(result) +
               '</p><a class="rm-open" href="' +
               esc(url) +
-              '">Open full scorecard ↗</a></div></article>'
+              '"' +
+              externalLinkAttrs +
+              '>Open full scorecard ↗</a></div></article>'
             );
           })
           .join("")
@@ -115,7 +127,7 @@
         meta.textContent =
           "Archive data is not available until the daily Cricsheet workflow completes.";
       $("rm-list").innerHTML =
-        '<div class="rm-empty">Could not load the saved international archive. Please try again after the first workflow run.</div>';
+        '<div class="rm-empty">Could not load the saved match archive. Please try again after the data refresh completes.</div>';
     }
   }
   teamSel.addEventListener("change", render);
