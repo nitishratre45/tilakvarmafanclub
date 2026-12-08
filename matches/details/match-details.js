@@ -1034,18 +1034,33 @@
           .replace(/[^a-z0-9]/g, "");
       const findSquad = (id, teamName) => {
         if (!savedSquads.length) return null;
+        const normalizedName = normaliseTeamName(teamName);
+        // Match team identity first. Team IDs can be reused across competitions,
+        // so accepting an ID match alone can select another country's/series' roster.
         const candidates = savedSquads.filter(
           (squad) =>
-            (id && String(squad.teamId || "").trim() === String(id).trim()) ||
-            (teamName && normaliseTeamName(squad.teamName) === normaliseTeamName(teamName)),
+            normalizedName &&
+            normaliseTeamName(squad.teamName) === normalizedName,
         );
-        if (!candidates.length) return null;
-        // Prefer the matching match format, but don't hide an available official squad
-        // merely because a fixture label uses a different format spelling/class ID.
+        const idMatches = savedSquads.filter(
+          (squad) => id && String(squad.teamId || "").trim() === String(id).trim(),
+        );
+        const teamCandidates = candidates.length ? candidates : idMatches;
+        if (!teamCandidates.length) return null;
+        // Within the identified team, prefer the exact match class and a non-empty
+        // official roster. Fall back only to another roster for that same team.
         return (
-          candidates.find((squad) => squadClassId && String(squad.classId) === squadClassId) ||
-          candidates.find((squad) => Array.isArray(squad.players) && squad.players.length) ||
-          candidates[0]
+          teamCandidates.find(
+            (squad) =>
+              squadClassId &&
+              String(squad.classId) === squadClassId &&
+              Array.isArray(squad.players) &&
+              squad.players.length,
+          ) ||
+          teamCandidates.find(
+            (squad) => Array.isArray(squad.players) && squad.players.length,
+          ) ||
+          teamCandidates[0]
         );
       };
       const teamSquad = findSquad(teamId, a);
