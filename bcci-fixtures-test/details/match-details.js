@@ -1582,13 +1582,24 @@
               .toLowerCase()
               .replace(/[^a-z0-9]/g, "");
           const formatLabel = (value) => {
-            const label = String(value || "").toLowerCase();
-            if (/t20i|twenty20 international/.test(label)) return "T20I";
-            if (/\bodi\b|one day international/.test(label)) return "ODI";
-            if (/test|first.class/.test(label)) return "Test";
+            const label = String(value || "")
+              .toLowerCase()
+              .replace(/[–—]/g, "-")
+              .replace(/[_-]+/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+            if (/\bt20i\b|twenty ?20 international|t20 international/.test(label)) return "T20I";
+            if (/\bodi\b|one day international|one day match|50 over/.test(label)) return "ODI";
+            if (/\btest\b|test match|first class/.test(label)) return "Test";
             return "";
           };
-          const requestedFormat = formatLabel(f.match || f.format);
+          // Prefer the explicit format field; the match title may only say "Match 1"
+          // and must not cause results from every international format to be mixed.
+          const requestedFormat =
+            formatLabel(f.format) ||
+            formatLabel(f.match) ||
+            formatLabel(f.rawBcci?.match_type) ||
+            formatLabel(f.rawBcci?.format);
           const recentTeamNames = [a, b].filter(Boolean);
           const scoreline = (row) =>
             (row.scores || [])
@@ -1606,7 +1617,9 @@
                 const beforeFixture =
                   String(row.date || "").slice(0, 10) < String(f.date || "9999-12-31").slice(0, 10);
                 return (
-                  teamMatch && beforeFixture && (!requestedFormat || row.format === requestedFormat)
+                  teamMatch &&
+                  beforeFixture &&
+                  (!requestedFormat || formatLabel(row.format) === requestedFormat)
                 );
               })
               .sort((x, y) => String(y.date || "").localeCompare(String(x.date || "")))
@@ -1645,14 +1658,14 @@
                     const link =
                       "/bcci-fixtures-test/recent-match/recent-scorecard/?matchId=" +
                       encodeURIComponent(row.matchId) +
+                      "&format=" +
+                      encodeURIComponent(row.format) +
+                      "&team=" +
+                      encodeURIComponent(teamName) +
                       "&returnTo=" +
                       encodeURIComponent(
                         location.pathname + location.search + "#recent-match-results",
                       );
-                    "&format=" +
-                      encodeURIComponent(row.format) +
-                      "&team=" +
-                      encodeURIComponent(teamName);
                     return (
                       '<article class="recent-result-row"><span class="recent-result-badge recent-result-' +
                       outcome.toLowerCase() +
