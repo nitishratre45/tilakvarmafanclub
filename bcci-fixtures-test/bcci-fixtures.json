@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T08:09:19.079394+00:00",
+  "fetchedAt": "2026-12-19T14:14:40.866247+00:00",
   "source": "https://stats.bcci.tv/match/fixtures/ (pages 1-10, size=12)",
   "pagesRequested": 10,
   "pagesFetched": 2,
@@ -59,8 +59,8 @@
         "is_followon": "0",
         "is_reduced_innings": "0",
         "is_reduced_overs": "0",
-        "live_status_id": "6",
-        "live_status_name": "pre-match",
+        "live_status_id": "1",
+        "live_status_name": "in play",
         "loser_team_id": null,
         "match_group": null,
         "match_group_id": null,
@@ -81,7 +81,7 @@
         "primary_event_name": "Sri Lanka tour",
         "rain_rule": null,
         "result_id": "0",
-        "result_string": "India won the toss and will field",
+        "result_string": "India need 178 runs to win from 28.0 overs with 9 wickets remaining",
         "scheduled_days": "1",
         "scheduled_innings": "1",
         "scheduled_overs": "50",
@@ -94,40 +94,47 @@
           "innings": [
             {
               "ball_limit": "300",
+              "balls": "300",
               "batting_team_id": "8",
-              "closure_id": "0",
+              "closure_id": "5",
               "innings_number": "1",
-              "overs": "0.0"
+              "overs": "50.0",
+              "runs": "311",
+              "wickets": "5"
             },
             {
               "ball_limit": "300",
+              "balls": "132",
               "batting_team_id": "6",
               "closure_id": "0",
               "innings_number": "2",
-              "overs": "0.0"
+              "overs": "22.0",
+              "runs": "134",
+              "target": "312",
+              "wickets": "1"
             }
           ],
           "player": [
             {
-              "batting": "",
+              "batting": "BKG Mendis 108 (113)\nMD Shanaka 79* (61)\nPNS Silva 63 (72)",
               "batting_team_id": "8",
-              "bowling": "",
+              "bowling": "JJ Bumrah 10-1-63-2\nRA Jadeja 10-1-30-1\nMS Washington Sundar 9-0-46-1",
               "innings_number": "1"
             },
             {
-              "batting": "",
+              "batting": "S Gill 72* (72)\nRG Sharma 25 (16)\nV Kohli 36* (44)",
               "batting_team_id": "6",
-              "bowling": "",
+              "bowling": "LMD Madushanka 4-0-30-0*",
               "innings_number": "2"
             }
           ],
           "team": [
             {
-              "score": null,
+              "score": "311/5 (50/50 ov)",
               "team_id": "8"
             },
             {
-              "score": null,
+              "score": "134/1 (22/50 ov, target: 312)",
               "team_id": "6"
             }
           ]
