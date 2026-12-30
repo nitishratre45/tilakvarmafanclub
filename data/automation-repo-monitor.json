@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-29T23:33:08.909Z",
+  "checkedAt": "2026-12-30T06:15:47.403Z",
   "retentionHours": 15,
   "intervalMinutes": 60,
   "summary": {
     "workflows": 39,
     "enabled": 39,
-    "running": 1,
+    "running": 2,
     "failedLatest": 9,
-    "successfulLatest": 27,
+    "successfulLatest": 26,
     "noRecentRun": 0
   },
   "workflows": [
@@ -312,17 +312,39 @@
         "workflow_run"
       ],
       "latest": {
-        "id": 52623342957,
+        "id": 52690816883,
         "status": "completed",
         "conclusion": "skipped",
         "event": "workflow_run",
         "branch": "main",
-        "createdAt": "2026-12-29T22:02:44Z",
-        "updatedAt": "2026-12-29T22:02:52Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52623342957",
+        "createdAt": "2026-12-30T05:58:18Z",
+        "updatedAt": "2026-12-30T05:58:19Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690816883",
         "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
       },
       "recentRuns": [
+        {
+          "id": 52690816883,
+          "status": "completed",
+          "conclusion": "skipped",
+          "event": "workflow_run",
+          "branch": "main",
+          "createdAt": "2026-12-30T05:58:18Z",
+          "updatedAt": "2026-12-30T05:58:19Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690816883",
+          "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
+        },
+        {
+          "id": 52664205509,
+          "status": "completed",
+          "conclusion": "skipped",
+          "event": "workflow_run",
+          "branch": "main",
+          "createdAt": "2026-12-30T02:36:37Z",
+          "updatedAt": "2026-12-30T02:36:38Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52664205509",
+          "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
+        },
         {
           "id": 52623342957,
           "status": "completed",
@@ -410,33 +432,11 @@
           "updatedAt": "2026-12-29T20:17:58Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52605352430",
           "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
-        },
-        {
-          "id": 52604685339,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "workflow_run",
-          "branch": "main",
-          "createdAt": "2026-12-29T20:14:18Z",
-          "updatedAt": "2026-12-29T20:14:29Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52604685339",
-          "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
-        },
-        {
-          "id": 52604576156,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "workflow_run",
-          "branch": "main",
-          "createdAt": "2026-12-29T20:13:42Z",
-          "updatedAt": "2026-12-29T20:13:53Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52604576156",
-          "title": "Auto-rerun and diagnose failed GitHub Actions jobs"
         }
       ],
       "counts": {
         "recent": 10,
-        "successful": 6,
+        "successful": 4,
         "failed": 0,
         "running": 0
       }
@@ -457,25 +457,36 @@
         "push"
       ],
       "latest": {
-        "id": 52637570005,
+        "id": 52693111894,
         "status": "in_progress",
         "conclusion": null,
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T23:32:30Z",
-        "updatedAt": "2026-12-29T23:32:42Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52637570005",
+        "createdAt": "2026-12-30T06:15:18Z",
+        "updatedAt": "2026-12-30T06:15:26Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52693111894",
         "title": "Automation repository monitor (hourly)"
       },
       "recentRuns": [
         {
-          "id": 52637570005,
+          "id": 52693111894,
           "status": "in_progress",
           "conclusion": null,
           "event": "schedule",
           "branch": "main",
+          "createdAt": "2026-12-30T06:15:18Z",
+          "updatedAt": "2026-12-30T06:15:26Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52693111894",
+          "title": "Automation repository monitor (hourly)"
+        },
+        {
+          "id": 52637570005,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
           "createdAt": "2026-12-29T23:32:30Z",
-          "updatedAt": "2026-12-29T23:32:42Z",
+          "updatedAt": "2026-12-29T23:33:16Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52637570005",
           "title": "Automation repository monitor (hourly)"
         },
@@ -566,17 +577,6 @@
           "updatedAt": "2026-12-27T14:30:53Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52123063943",
           "title": "Automation repository monitor (hourly)"
-        },
-        {
-          "id": 52073153961,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T07:09:19Z",
-          "updatedAt": "2026-12-27T07:09:50Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52073153961",
-          "title": "Automation repository monitor (hourly)"
         }
       ],
       "counts": {
@@ -602,17 +602,28 @@
         "push"
       ],
       "latest": {
-        "id": 52592636199,
+        "id": 52646327167,
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T19:05:59Z",
-        "updatedAt": "2026-12-29T19:07:03Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52592636199",
+        "createdAt": "2026-12-30T00:30:28Z",
+        "updatedAt": "2026-12-30T00:31:13Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52646327167",
         "title": "BCCI Fixtures Test Health Monitor"
       },
       "recentRuns": [
+        {
+          "id": 52646327167,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T00:30:28Z",
+          "updatedAt": "2026-12-30T00:31:13Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52646327167",
+          "title": "BCCI Fixtures Test Health Monitor"
+        },
         {
           "id": 52592636199,
           "status": "completed",
@@ -710,17 +721,6 @@
           "createdAt": "2026-12-27T14:55:36Z",
           "updatedAt": "2026-12-27T14:56:27Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52126149527",
-          "title": "BCCI Fixtures Test Health Monitor"
-        },
-        {
-          "id": 52077137218,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T07:47:39Z",
-          "updatedAt": "2026-12-27T07:48:15Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52077137218",
           "title": "BCCI Fixtures Test Health Monitor"
         }
       ],
@@ -1324,17 +1324,28 @@
         "schedule"
       ],
       "latest": {
-        "id": 52592498186,
+        "id": 52647014717,
         "status": "completed",
         "conclusion": "failure",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T19:05:15Z",
-        "updatedAt": "2026-12-29T19:05:51Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52592498186",
+        "createdAt": "2026-12-30T00:35:01Z",
+        "updatedAt": "2026-12-30T00:35:36Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52647014717",
         "title": "Refresh BCCI Fixtures JSON - BCCI Folder Only"
       },
       "recentRuns": [
+        {
+          "id": 52647014717,
+          "status": "completed",
+          "conclusion": "failure",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T00:35:01Z",
+          "updatedAt": "2026-12-30T00:35:36Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52647014717",
+          "title": "Refresh BCCI Fixtures JSON - BCCI Folder Only"
+        },
         {
           "id": 52592498186,
           "status": "completed",
@@ -1433,23 +1444,12 @@
           "updatedAt": "2026-12-27T12:59:48Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52112114617",
           "title": "Refresh BCCI Fixtures JSON - BCCI Folder Only"
-        },
-        {
-          "id": 52065568293,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T05:55:31Z",
-          "updatedAt": "2026-12-27T05:56:09Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52065568293",
-          "title": "Refresh BCCI Fixtures JSON - BCCI Folder Only"
         }
       ],
       "counts": {
         "recent": 10,
-        "successful": 2,
-        "failed": 8,
+        "successful": 1,
+        "failed": 9,
         "running": 0
       }
     },
@@ -1533,17 +1533,28 @@
         "push"
       ],
       "latest": {
-        "id": 52609241107,
+        "id": 52656249402,
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T20:39:59Z",
-        "updatedAt": "2026-12-29T20:40:22Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52609241107",
+        "createdAt": "2026-12-30T01:38:58Z",
+        "updatedAt": "2026-12-30T01:39:39Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52656249402",
         "title": "Refresh BCCI Fixtures Scorecard JSON"
       },
       "recentRuns": [
+        {
+          "id": 52656249402,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T01:38:58Z",
+          "updatedAt": "2026-12-30T01:39:39Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52656249402",
+          "title": "Refresh BCCI Fixtures Scorecard JSON"
+        },
         {
           "id": 52609241107,
           "status": "completed",
@@ -1641,17 +1652,6 @@
           "createdAt": "2026-12-27T15:38:45Z",
           "updatedAt": "2026-12-27T15:39:18Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52131540401",
-          "title": "Refresh BCCI Fixtures Scorecard JSON"
-        },
-        {
-          "id": 52082435306,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T08:36:57Z",
-          "updatedAt": "2026-12-27T08:37:16Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52082435306",
           "title": "Refresh BCCI Fixtures Scorecard JSON"
         }
       ],
@@ -1820,17 +1820,28 @@
         "push"
       ],
       "latest": {
-        "id": 52600516575,
+        "id": 52690759691,
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T19:50:34Z",
-        "updatedAt": "2026-12-29T19:50:55Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52600516575",
+        "createdAt": "2026-12-30T05:57:50Z",
+        "updatedAt": "2026-12-30T05:58:16Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690759691",
         "title": "Matches Folder Audit (12h)"
       },
       "recentRuns": [
+        {
+          "id": 52690759691,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T05:57:50Z",
+          "updatedAt": "2026-12-30T05:58:16Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690759691",
+          "title": "Matches Folder Audit (12h)"
+        },
         {
           "id": 52600516575,
           "status": "completed",
@@ -1929,17 +1940,6 @@
           "updatedAt": "2026-12-25T18:38:33Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51830474683",
           "title": "Matches Folder Audit (12h)"
-        },
-        {
-          "id": 51733637375,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-25T05:40:56Z",
-          "updatedAt": "2026-12-25T05:41:17Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51733637375",
-          "title": "Matches Folder Audit (12h)"
         }
       ],
       "counts": {
@@ -1962,17 +1962,28 @@
         "workflow_dispatch"
       ],
       "latest": {
-        "id": 52600586112,
+        "id": 52690816869,
         "status": "completed",
         "conclusion": "skipped",
         "event": "workflow_run",
         "branch": "main",
-        "createdAt": "2026-12-29T19:50:57Z",
-        "updatedAt": "2026-12-29T19:51:06Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52600586112",
+        "createdAt": "2026-12-30T05:58:18Z",
+        "updatedAt": "2026-12-30T05:58:19Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690816869",
         "title": "Matches Safe Auto-Repair"
       },
       "recentRuns": [
+        {
+          "id": 52690816869,
+          "status": "completed",
+          "conclusion": "skipped",
+          "event": "workflow_run",
+          "branch": "main",
+          "createdAt": "2026-12-30T05:58:18Z",
+          "updatedAt": "2026-12-30T05:58:19Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52690816869",
+          "title": "Matches Safe Auto-Repair"
+        },
         {
           "id": 52600586112,
           "status": "completed",
@@ -2070,17 +2081,6 @@
           "createdAt": "2026-12-25T18:38:34Z",
           "updatedAt": "2026-12-25T18:38:42Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51830521340",
-          "title": "Matches Safe Auto-Repair"
-        },
-        {
-          "id": 51733684512,
-          "status": "completed",
-          "conclusion": "skipped",
-          "event": "workflow_run",
-          "branch": "main",
-          "createdAt": "2026-12-25T05:41:19Z",
-          "updatedAt": "2026-12-25T05:41:20Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51733684512",
           "title": "Matches Safe Auto-Repair"
         }
       ],
@@ -2252,17 +2252,28 @@
         "push"
       ],
       "latest": {
-        "id": 52623276048,
+        "id": 52664144942,
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T22:02:20Z",
-        "updatedAt": "2026-12-29T22:02:42Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52623276048",
+        "createdAt": "2026-12-30T02:36:10Z",
+        "updatedAt": "2026-12-30T02:36:35Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52664144942",
         "title": "Refresh BCCI Live Matches"
       },
       "recentRuns": [
+        {
+          "id": 52664144942,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T02:36:10Z",
+          "updatedAt": "2026-12-30T02:36:35Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52664144942",
+          "title": "Refresh BCCI Live Matches"
+        },
         {
           "id": 52623276048,
           "status": "completed",
@@ -2361,17 +2372,6 @@
           "updatedAt": "2026-12-27T15:57:08Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52133740173",
           "title": "Refresh BCCI Live Matches"
-        },
-        {
-          "id": 52084729865,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T08:58:21Z",
-          "updatedAt": "2026-12-27T08:58:49Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52084729865",
-          "title": "Refresh BCCI Live Matches"
         }
       ],
       "counts": {
@@ -2397,17 +2397,28 @@
         "push"
       ],
       "latest": {
-        "id": 52601246777,
-        "status": "completed",
-        "conclusion": "success",
+        "id": 52693178259,
+        "status": "queued",
+        "conclusion": null,
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T19:54:46Z",
-        "updatedAt": "2026-12-29T19:55:37Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52601246777",
+        "createdAt": "2026-12-30T06:15:45Z",
+        "updatedAt": "2026-12-30T06:15:45Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52693178259",
         "title": "Refresh BCCI Match Results"
       },
       "recentRuns": [
+        {
+          "id": 52693178259,
+          "status": "queued",
+          "conclusion": null,
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T06:15:45Z",
+          "updatedAt": "2026-12-30T06:15:45Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52693178259",
+          "title": "Refresh BCCI Match Results"
+        },
         {
           "id": 52601246777,
           "status": "completed",
@@ -2506,24 +2517,13 @@
           "updatedAt": "2026-12-26T12:57:54Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51950907949",
           "title": "Refresh BCCI Match Results"
-        },
-        {
-          "id": 51905103563,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-26T05:48:33Z",
-          "updatedAt": "2026-12-26T05:49:22Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/51905103563",
-          "title": "Refresh BCCI Match Results"
         }
       ],
       "counts": {
         "recent": 10,
-        "successful": 10,
+        "successful": 9,
         "failed": 0,
-        "running": 0
+        "running": 1
       }
     },
     {
@@ -4651,17 +4651,28 @@
         "push"
       ],
       "latest": {
-        "id": 52592273209,
+        "id": 52645889069,
         "status": "completed",
         "conclusion": "success",
         "event": "schedule",
         "branch": "main",
-        "createdAt": "2026-12-29T19:04:01Z",
-        "updatedAt": "2026-12-29T19:04:51Z",
-        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52592273209",
+        "createdAt": "2026-12-30T00:27:33Z",
+        "updatedAt": "2026-12-30T00:28:17Z",
+        "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52645889069",
         "title": "Repository health monitor (10 minutes)"
       },
       "recentRuns": [
+        {
+          "id": 52645889069,
+          "status": "completed",
+          "conclusion": "success",
+          "event": "schedule",
+          "branch": "main",
+          "createdAt": "2026-12-30T00:27:33Z",
+          "updatedAt": "2026-12-30T00:28:17Z",
+          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52645889069",
+          "title": "Repository health monitor (10 minutes)"
+        },
         {
           "id": 52592273209,
           "status": "completed",
@@ -4759,17 +4770,6 @@
           "createdAt": "2026-12-27T14:52:21Z",
           "updatedAt": "2026-12-27T14:53:17Z",
           "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52125761617",
-          "title": "Repository health monitor (10 minutes)"
-        },
-        {
-          "id": 52077292166,
-          "status": "completed",
-          "conclusion": "success",
-          "event": "schedule",
-          "branch": "main",
-          "createdAt": "2026-12-27T07:49:10Z",
-          "updatedAt": "2026-12-27T07:49:52Z",
-          "runUrl": "https://github.com/nitishratre45/tilakvarmafanclub/actions/runs/52077292166",
           "title": "Repository health monitor (10 minutes)"
         }
       ],
@@ -5493,15 +5493,6 @@
   ],
   "snapshots": [
     {
-      "checkedAt": "2026-12-29T09:29:54.969Z",
-      "workflows": 39,
-      "enabled": 39,
-      "running": 1,
-      "failedLatest": 8,
-      "successfulLatest": 29,
-      "noRecentRun": 0
-    },
-    {
       "checkedAt": "2026-12-29T17:57:30.079Z",
       "workflows": 39,
       "enabled": 39,
@@ -5517,6 +5508,15 @@
       "running": 1,
       "failedLatest": 9,
       "successfulLatest": 27,
+      "noRecentRun": 0
+    },
+    {
+      "checkedAt": "2026-12-30T06:15:47.403Z",
+      "workflows": 39,
+      "enabled": 39,
+      "running": 2,
+      "failedLatest": 9,
+      "successfulLatest": 26,
       "noRecentRun": 0
     }
   ]
