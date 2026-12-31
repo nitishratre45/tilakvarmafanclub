@@ -29,12 +29,16 @@
         "fullscreen",
       ],
       autoplay: true,
+      muted: false,
       clickToPlay: true,
       hideControls: true,
       resetOnEnd: false,
       tooltips: { controls: true, seek: true },
       keyboard: { focused: true, global: false },
     });
+    // Keep audio enabled by default; never inherit a muted state from a prior video.
+    plyrUi.muted = false;
+    plyrUi.volume = 1;
   }
   const titleElement = document.getElementById("bcci-playing-title");
   const errorElement = document.getElementById("bcci-player-error");
@@ -273,6 +277,14 @@
   const openPlayer = async (item) => {
     if (!item || !validHttps(item.playbackUrl)) return;
     activeVideo = item;
+    // Reset audio state synchronously in the card-click gesture before async loading.
+    videoElement.defaultMuted = false;
+    videoElement.muted = false;
+    videoElement.volume = 1;
+    if (plyrUi) {
+      plyrUi.muted = false;
+      plyrUi.volume = 1;
+    }
     modal.hidden = false;
     document.body.classList.add("bcci-player-open");
     titleElement.textContent = item.title;
@@ -308,6 +320,15 @@
         abr: { enabled: true },
       });
       await player.load(item.playbackUrl);
+      // Shaka can preserve media-element state across unload/load; explicitly
+      // restore audible playback for every selected video.
+      videoElement.defaultMuted = false;
+      videoElement.muted = false;
+      videoElement.volume = 1;
+      if (plyrUi) {
+        plyrUi.muted = false;
+        plyrUi.volume = 1;
+      }
       applyPlaybackQuality();
       errorElement.textContent = "Official BCCI stream loaded";
       try {
